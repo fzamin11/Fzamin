@@ -1,0 +1,3317 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fais Amin Nuha | Graphic Designer & Virtual Admin</title>
+  <meta name="description" content="Portofolio Fais Amin Nuha (amin.co.design) — Freelance Graphic Designer & Virtual Admin lulusan S1 Teknik Informatika UNISNU Jepara." />
+
+  <!-- Favicon inline SVG bertema oranye agar tidak menimbulkan 404 icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0704'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23ff6b00' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23ff6b00'%3EFA%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              display: ['Sora', 'Space Grotesk', 'system-ui', 'sans-serif'],
+              grotesk: ['Space Grotesk', 'Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace']
+            },
+            colors: {
+              obsidian: '#090604',
+              surface: '#120b07',
+              brand: {
+                DEFAULT: '#ff6b00',
+                light: '#ff922b',
+                glow: '#ff7b1a',
+                deep: '#c2410c'
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #090604;
+      --bg-surface: #120b07;
+      --accent: #ff6b00;
+      --accent-soft: #ff922b;
+      --border-subtle: rgba(255, 138, 61, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* Background Grid Subtle */
+    .bg-tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 119, 34, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 119, 34, 0.055) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090604;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 107, 0, 0.32);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 107, 0, 0.6);
+    }
+
+    /* Navbar Underline Indicator */
+    .nav-link {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff6b00, #ffb366);
+      box-shadow: 0 0 10px rgba(255, 107, 0, 0.85);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+    .nav-link.active,
+    .nav-link:hover {
+      color: #ffffff;
+    }
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Marquee Ticker */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    /* Lanyard Card Glass & Glare */
+    .lanyard-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      box-shadow:
+        0 30px 70px -15px rgba(0, 0, 0, 0.9),
+        0 0 42px -10px rgba(255, 107, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: border-color 0.2s ease;
+    }
+    .lanyard-card.drag-over {
+      border-color: #ff922b !important;
+      box-shadow:
+        0 30px 70px -15px rgba(0, 0, 0, 0.9),
+        0 0 55px rgba(255, 107, 0, 0.65);
+    }
+    .lanyard-grab {
+      cursor: grab;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .lanyard-grab:active {
+      cursor: grabbing;
+    }
+
+    /* About Section Orbital HUD Animations */
+    @keyframes orbitSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes aboutPhotoFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.02); }
+    }
+    @keyframes hudPillFloatA {
+      0%, 100% { transform: translateY(0px) rotate(-3.5deg); }
+      50% { transform: translateY(-6px) rotate(-2deg); }
+    }
+    @keyframes hudPillFloatB {
+      0%, 100% { transform: translateY(0px) rotate(3deg); }
+      50% { transform: translateY(6px) rotate(1.5deg); }
+    }
+    @keyframes textSoftDrift {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes orangeShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .orbit-spin-slow { animation: orbitSpinSlow 36s linear infinite; }
+    .orbit-spin-rev { animation: orbitSpinReverse 44s linear infinite; }
+    .about-photo-float { animation: aboutPhotoFloat 6.5s ease-in-out infinite; }
+    .hud-pill-a { animation: hudPillFloatA 5.2s ease-in-out infinite; }
+    .hud-pill-b { animation: hudPillFloatB 5.8s ease-in-out infinite; }
+    .text-soft-drift { animation: textSoftDrift 6s ease-in-out infinite; }
+    .text-soft-drift-delay { animation: textSoftDrift 7.2s ease-in-out infinite; animation-delay: 0.9s; }
+    .about-orange-shimmer {
+      background: linear-gradient(120deg, #ff6b00 0%, #ffb366 40%, #ff5500 70%, #ffa94d 100%);
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: orangeShimmer 5.5s ease infinite;
+    }
+
+    /* Radial Masked Grid for About HUD */
+    .about-hud-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 119, 34, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 119, 34, 0.14) 1px, transparent 1px);
+      background-size: 30px 30px;
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 28%, rgba(0, 0, 0, 0) 74%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 28%, rgba(0, 0, 0, 0) 74%);
+    }
+
+    /* PCB Pulse Animation */
+    @keyframes pcbFlow {
+      from { stroke-dashoffset: 180; }
+      to { stroke-dashoffset: 0; }
+    }
+    .pcb-pulse {
+      stroke-dasharray: 26 154;
+      animation: pcbFlow 2.9s linear infinite;
+    }
+
+    /* Role Cursor Blink */
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .caret-blink {
+      animation: blinkCaret 0.95s step-end infinite;
+    }
+
+    /* Soft Card Glow */
+    .glass-card {
+      background: linear-gradient(160deg, rgba(28, 17, 10, 0.86) 0%, rgba(14, 9, 6, 0.92) 100%);
+      border: 1px solid rgba(255, 128, 40, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 128, 40, 0.45);
+      box-shadow: 0 18px 42px -18px rgba(255, 107, 0, 0.28);
+    }
+
+    /* Drawer & Modal Transition */
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    /* Reduced Motion Safety */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee,
+      .orbit-spin-slow,
+      .orbit-spin-rev,
+      .about-photo-float,
+      .hud-pill-a,
+      .hud-pill-b,
+      .text-soft-drift,
+      .text-soft-drift-delay,
+      .about-orange-shimmer,
+      .pcb-pulse,
+      .caret-blink {
+        animation: none !important;
+      }
+      html {
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#090604] text-zinc-100 antialiased overflow-x-hidden selection:bg-orange-500/30 selection:text-orange-100">
+
+  <!-- Data permanen tertanam (otomatis diperbarui saat tombol "Unduh HTML Permanen" ditekan) -->
+  <script id="portfolio-embedded-data" type="application/json">{}</script>
+
+  <!-- Handler gambar & deteksi protokol awal agar tidak terjadi ReferenceError atau spam 404 di sandbox Preview -->
+  <script>
+    window.__badgePhotoMissing = false;
+    window.__heroBgMissing = false;
+
+    window.canLoadRelativeFiles = function () {
+      try {
+        var proto = window.location.protocol;
+        var path = window.location.pathname || '';
+        if (proto === 'blob:' || proto === 'data:' || proto === 'about:') return false;
+        if (path === 'srcdoc' || path.indexOf('srcdoc') !== -1) return false;
+        return proto === 'file:' || proto === 'http:' || proto === 'https:';
+      } catch (e) {
+        return false;
+      }
+    };
+
+    window.handlePortraitError = function (img, isBadge) {
+      if (!img) return;
+      if (!img.dataset.initialSrc) {
+        img.dataset.initialSrc = img.getAttribute('src') || '';
+      }
+      var list = String(img.dataset.fallbackList || '')
+        .split(',')
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+      var triedIdx = Number(img.dataset.fallbackIdx || 0);
+      if (window.canLoadRelativeFiles() && triedIdx < list.length) {
+        img.dataset.fallbackIdx = String(triedIdx + 1);
+        img.src = list[triedIdx];
+        return;
+      }
+      img.dataset.fallbackExhausted = '1';
+      img.style.display = 'none';
+      if (img.nextElementSibling) img.nextElementSibling.classList.remove('hidden');
+      if (isBadge) {
+        window.__badgePhotoMissing = true;
+        var dot = document.getElementById('photo-hint-dot');
+        if (dot) dot.classList.remove('hidden');
+      }
+    };
+
+    window.onBadgePhotoLoaded = function (img) {
+      window.__badgePhotoMissing = false;
+      if (img) {
+        img.style.display = '';
+        if (img.nextElementSibling) img.nextElementSibling.classList.add('hidden');
+      }
+      var dot = document.getElementById('photo-hint-dot');
+      if (dot) dot.classList.add('hidden');
+    };
+
+    window.onAboutPhotoLoaded = function (img) {
+      if (img) {
+        img.style.display = '';
+        if (img.nextElementSibling) img.nextElementSibling.classList.add('hidden');
+      }
+    };
+
+    window.handleHeroBgError = function (img) {
+      if (!img) return;
+      if (!img.dataset.initialSrc) {
+        img.dataset.initialSrc = img.getAttribute('src') || '';
+      }
+      var list = String(img.dataset.fallbackList || '')
+        .split(',')
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+      var triedIdx = Number(img.dataset.fallbackIdx || 0);
+      if (window.canLoadRelativeFiles() && triedIdx < list.length) {
+        img.dataset.fallbackIdx = String(triedIdx + 1);
+        img.src = list[triedIdx];
+        return;
+      }
+      img.dataset.fallbackExhausted = '1';
+      img.style.display = 'none';
+      var fb = document.getElementById('hero-bg-svg-fallback');
+      if (fb) fb.classList.remove('hidden');
+      window.__heroBgMissing = true;
+      var dot = document.getElementById('bg-hint-dot');
+      if (dot) dot.classList.remove('hidden');
+    };
+
+    window.onHeroBgLoaded = function (img) {
+      window.__heroBgMissing = false;
+      if (img) img.style.display = '';
+      var fb = document.getElementById('hero-bg-svg-fallback');
+      if (fb) fb.classList.add('hidden');
+      var dot = document.getElementById('bg-hint-dot');
+      if (dot) dot.classList.add('hidden');
+    };
+  </script>
+
+  <!-- ================= NAVBAR STICKY ================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-[#090604]/70 backdrop-blur-xl border-b border-orange-500/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500/25 to-orange-700/10 border border-orange-500/40 flex items-center justify-center shadow-[0_0_20px_rgba(255,107,0,0.22)] group-hover:shadow-[0_0_26px_rgba(255,107,0,0.45)] transition">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </span>
+        <span id="nav-brand-name" class="font-display font-bold text-sm sm:text-base tracking-tight text-white">amin.co.design</span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+        <a href="#home" data-nav="home" data-i18n="nav_home" class="nav-link active">Home</a>
+        <a href="#about" data-nav="about" data-i18n="nav_about" class="nav-link">About</a>
+        <a href="#skills" data-nav="skills" data-i18n="nav_skills" class="nav-link">Skills</a>
+        <a href="#projects" data-nav="projects" data-i18n="nav_projects" class="nav-link">Projects</a>
+        <a href="#product" data-nav="product" data-i18n="nav_product" class="nav-link">Product</a>
+        <a href="#contact" data-nav="contact" data-i18n="nav_contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="lang-toggle-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-orange-500/15 border border-orange-500/25 text-xs font-mono font-semibold text-orange-200 flex items-center gap-1.5 transition cursor-pointer">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-orange-400" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="lang-label">ID</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Menu Navigasi" class="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-zinc-200 hover:border-orange-500/40 transition">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-orange-500/15 bg-[#0d0805]/95 backdrop-blur-2xl px-4 py-4 space-y-2">
+      <a href="#home" data-mobile-nav data-i18n="nav_home" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-orange-500/15 hover:text-orange-300 transition">Home</a>
+      <a href="#about" data-mobile-nav data-i18n="nav_about" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-orange-500/15 hover:text-orange-300 transition">About</a>
+      <a href="#skills" data-mobile-nav data-i18n="nav_skills" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-orange-500/15 hover:text-orange-300 transition">Skills</a>
+      <a href="#projects" data-mobile-nav data-i18n="nav_projects" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-orange-500/15 hover:text-orange-300 transition">Projects</a>
+      <a href="#product" data-mobile-nav data-i18n="nav_product" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-orange-500/15 hover:text-orange-300 transition">Product</a>
+      <a href="#contact" data-mobile-nav data-i18n="nav_contact" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-orange-500/15 hover:text-orange-300 transition">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION (BACKGROUND KHUSUS HALAMAN PERTAMA SAJA) ================= -->
+    <section id="home" class="relative min-h-screen flex flex-col justify-between pt-20 sm:pt-24 overflow-hidden">
+      <!-- Layer Background Foto Khusus Hero -->
+      <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
+        <img
+          id="hero-bg-img"
+          src=""
+          data-fallback-list="bg-hero.jpg,bg-hero.jpeg,hero-bg.jpg,hero-bg.webp"
+          alt="Background Graphic Designer Fais Amin Nuha"
+          class="w-full h-full object-cover object-center transition-all duration-300"
+          style="display:none; filter: brightness(0.66) contrast(1.06) saturate(0.88);"
+          onload="onHeroBgLoaded(this)"
+          onerror="handleHeroBgError(this)"
+        />
+        <!-- Fallback Visual Graphic Designer Perspective jika di Preview blob/srcdoc -->
+        <div id="hero-bg-svg-fallback" class="w-full h-full relative overflow-hidden" style="background: radial-gradient(circle at 52% 40%, #244a35 0%, #102419 48%, #070e0a 100%);">
+          <svg viewBox="0 0 1440 810" class="w-full h-full object-cover opacity-75" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- Garis perspektif grid hijau gelap seperti gambar no. 2 -->
+            <g stroke="rgba(167, 243, 208, 0.14)" stroke-width="1.4" fill="none">
+              <path d="M 0 0 L 540 280 M 220 0 L 600 280 M 720 0 L 720 280 M 1220 0 L 840 280 M 1440 0 L 900 280" />
+              <path d="M 0 810 L 540 520 M 240 810 L 600 520 M 720 810 L 720 520 M 1200 810 L 840 520 M 1440 810 L 900 520" />
+              <path d="M 0 180 L 540 330 L 900 330 L 1440 180" />
+              <path d="M 0 405 L 1440 405" opacity="0.5" />
+              <path d="M 0 640 L 540 470 L 900 470 L 1440 640" />
+            </g>
+            <!-- Tipografi latar perspektif -->
+            <text x="64" y="545" font-family="Sora, sans-serif" font-weight="800" font-size="250" fill="rgba(209, 250, 229, 0.12)" transform="skewY(8)">GRAPH</text>
+            <text x="900" y="610" font-family="Sora, sans-serif" font-weight="800" font-size="230" fill="rgba(209, 250, 229, 0.12)" transform="skewY(-7)">GNER</text>
+            <!-- Ikon 3D mengambang (Ps, Ae, Lr, P, Ai, CapCut) -->
+            <g transform="translate(360 250) rotate(-14)">
+              <rect width="128" height="128" rx="28" fill="#0d291b" stroke="rgba(110,231,183,0.45)" stroke-width="2" />
+              <text x="64" y="84" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="56" fill="#34d399">Ps</text>
+            </g>
+            <g transform="translate(195 430) rotate(-10)">
+              <rect width="108" height="108" rx="24" fill="#0f2d1e" stroke="rgba(110,231,183,0.35)" stroke-width="2" />
+              <text x="54" y="70" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="44" fill="#6ee7b7">Ae</text>
+            </g>
+            <g transform="translate(390 565) rotate(12)">
+              <rect width="94" height="94" rx="22" fill="#0f2d1e" stroke="rgba(110,231,183,0.3)" stroke-width="2" />
+              <text x="47" y="62" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="40" fill="#34d399">Lr</text>
+            </g>
+            <g transform="translate(915 190)">
+              <circle cx="58" cy="58" r="56" fill="#133824" stroke="rgba(209,250,229,0.45)" stroke-width="2" />
+              <text x="58" y="78" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="58" fill="#ecfdf5">P</text>
+            </g>
+            <g transform="translate(1150 320) rotate(8)">
+              <rect width="100" height="100" rx="22" fill="#0e2a1b" stroke="rgba(167,243,208,0.4)" stroke-width="2" />
+              <text x="50" y="66" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="44" fill="#a7f3d0">Ai</text>
+            </g>
+            <g transform="translate(1010 500) rotate(22)">
+              <rect width="120" height="120" rx="28" fill="#e5e7eb" fill-opacity="0.72" />
+              <path d="M 28 38 L 92 82 M 28 82 L 92 38" stroke="#0b1f14" stroke-width="11" stroke-linecap="round" />
+            </g>
+          </svg>
+          <div class="absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full bg-orange-600/12 blur-[140px]"></div>
+          <div class="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#090604] via-[#090604]/72 to-transparent"></div>
+        </div>
+
+        <!-- Scrim gelap utama yang bisa diatur dari slider -->
+        <div id="hero-bg-scrim" class="absolute inset-0 transition-opacity duration-200" style="background: rgba(9, 6, 4, 0.62);"></div>
+        <!-- Gradasi sisi kiri & kanan agar teks dan kartu tetap kontras -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#090604]/90 via-[#090604]/45 to-[#090604]/80"></div>
+        <!-- Fade halus ke warna #090604 di tepi bawah agar background hanya ada di halaman 1 -->
+        <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#090604] via-[#090604]/85 to-transparent"></div>
+      </div>
+
+      <!-- Konten Hero -->
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14 my-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+
+          <!-- Kolom Kiri: Identitas & CTA -->
+          <div class="lg:col-span-7 space-y-6 text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/12 border border-orange-500/30 backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse shadow-[0_0_8px_#ff6b00]"></span>
+              <span data-i18n="hero_hello" class="font-mono text-xs text-orange-300 tracking-wide">halo, saya</span>
+            </div>
+
+            <div>
+              <h1 class="font-display font-extrabold tracking-tight leading-[0.95] text-4xl sm:text-6xl xl:text-7xl text-white">
+                <span id="hero-name-first" class="block">FAIS AMIN</span>
+                <span id="hero-name-rest" class="block bg-gradient-to-r from-orange-400 via-amber-300 to-orange-600 bg-clip-text text-transparent mt-1">NUHA</span>
+              </h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-lg sm:text-xl font-grotesk text-zinc-300">
+              <span data-i18n="hero_iam" class="text-zinc-400">Seorang</span>
+              <span id="hero-role-text" class="font-semibold text-orange-300">Freelancer</span>
+              <span class="w-[2px] h-5 bg-orange-400 caret-blink inline-block"></span>
+            </div>
+
+            <div id="hero-bio-lines" class="space-y-1.5 text-sm sm:text-base text-zinc-300 max-w-xl leading-relaxed">
+              <p>🎨 Graphic Designer | 📋 Virtual Admin</p>
+              <p>Membantu visual brand &amp; manajemen data Anda jadi lebih rapi.</p>
+              <p>📩 Open for Freelance &amp; Remote</p>
+            </div>
+
+            <!-- Location & Availability -->
+            <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-mono text-zinc-400 pt-1">
+              <span class="inline-flex items-center gap-1.5">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span id="hero-location">Jepara, Indonesia</span>
+              </span>
+              <span class="text-zinc-700">|</span>
+              <span class="inline-flex items-center gap-2 text-orange-200/90">
+                <span class="w-1.5 h-1.5 rounded-full bg-orange-400 shadow-[0_0_8px_#ff6b00]"></span>
+                <span id="hero-availability" data-i18n="hero_available">available for work</span>
+              </span>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-[#090604] font-semibold text-sm shadow-[0_10px_32px_-8px_rgba(255,107,0,0.75)] transition transform hover:-translate-y-0.5 active:translate-y-0">
+                <span data-i18n="cta_projects">Lihat Proyek</span>
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-orange-500/12 border border-orange-500/30 text-white font-medium text-sm backdrop-blur-md transition transform hover:-translate-y-0.5 active:translate-y-0">
+                <span data-i18n="cta_contact">Kontak Saya</span>
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Quick Social Links -->
+            <div class="flex items-center gap-2.5 pt-2">
+              <a id="hero-mail-link" href="mailto:faisamin11@gmail.com" aria-label="Email" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-orange-500/18 border border-white/10 hover:border-orange-500/45 flex items-center justify-center text-zinc-300 hover:text-orange-300 transition">
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="m22 7-10 6L2 7"></path></svg>
+              </a>
+              <a id="hero-ig-link" href="https://instagram.com/fzaminn" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-orange-500/18 border border-white/10 hover:border-orange-500/45 flex items-center justify-center text-zinc-300 hover:text-orange-300 transition">
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>
+              </a>
+              <a id="hero-tiktok-link" href="https://www.tiktok.com/@fzamin_" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-orange-500/18 border border-white/10 hover:border-orange-500/45 flex items-center justify-center text-zinc-300 hover:text-orange-300 transition">
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+              </a>
+              <a id="hero-wa-link" href="https://wa.me/6282324107231" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-orange-500/18 border border-white/10 hover:border-orange-500/45 flex items-center justify-center text-zinc-300 hover:text-orange-300 transition">
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Interactive Physics Lanyard ID Card -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-start relative">
+            <div id="lanyard-stage" class="relative w-full max-w-[340px] h-[465px] sm:h-[495px] flex items-start justify-center select-none">
+              <!-- Tali Lanyard SVG Elastis -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none overflow-visible z-10" viewBox="0 0 340 495">
+                <defs>
+                  <linearGradient id="strapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#170e09" />
+                    <stop offset="50%" stop-color="#2b170b" />
+                    <stop offset="100%" stop-color="#120b07" />
+                  </linearGradient>
+                  <path id="strapTextCurve" d="M 170 -20 L 170 118" />
+                </defs>
+                <path id="lanyard-strap-shadow" d="M 148 -20 Q 158 52 170 112" stroke="rgba(0,0,0,0.65)" stroke-width="26" fill="none" stroke-linecap="round" />
+                <path id="lanyard-strap-path" d="M 148 -20 Q 158 52 170 112" stroke="url(#strapGrad)" stroke-width="22" fill="none" stroke-linecap="round" />
+                <path id="lanyard-strap-line-l" d="M 139 -20 Q 149 52 162 112" stroke="rgba(255,107,0,0.55)" stroke-width="1.3" fill="none" />
+                <path id="lanyard-strap-line-r" d="M 157 -20 Q 167 52 178 112" stroke="rgba(255,107,0,0.55)" stroke-width="1.3" fill="none" />
+                <text id="lanyard-strap-text" fill="rgba(255,200,150,0.75)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" letter-spacing="2.2">
+                  <textPath href="#lanyard-strap-path" startOffset="12%">AMIN.CO.DESIGN •</textPath>
+                </text>
+              </svg>
+
+              <!-- Wrapper Fisika Kartu -->
+              <div id="lanyard-card-wrap" class="lanyard-grab relative z-20 mt-[88px] w-[264px] sm:w-[278px]" title="Tarik untuk mengayunkan atau jatuhkan file foto di sini">
+                <!-- Klip Metalik -->
+                <div class="mx-auto w-9 h-7 -mb-2.5 rounded-t-lg bg-gradient-to-b from-zinc-300 via-zinc-500 to-zinc-700 border border-zinc-300/60 shadow-lg flex flex-col items-center justify-center relative z-30">
+                  <div class="w-4 h-1.5 rounded-full bg-zinc-900/75 mt-1"></div>
+                </div>
+                <div class="mx-auto w-14 h-4 rounded-md bg-gradient-to-b from-zinc-400 to-zinc-700 border border-white/30 shadow-md -mb-3 relative z-30"></div>
+
+                <!-- Body Kartu ID Full-Bleed -->
+                <div id="lanyard-card" class="lanyard-card relative w-full h-[366px] sm:h-[382px] rounded-[24px] bg-[#120b07] border border-orange-500/35 p-2.5 overflow-hidden">
+                  <!-- Specular Diagonal Glare -->
+                  <div id="lanyard-glare" class="absolute inset-0 pointer-events-none z-30 rounded-[24px]" style="background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.22), transparent 55%); mix-blend-mode: screen; opacity: 0.45;"></div>
+
+                  <!-- Inner Full-Bleed Portrait Photo -->
+                  <div class="relative w-full h-full rounded-[17px] overflow-hidden bg-[#140b06] border border-white/10">
+                    <div id="badge-portrait-container" class="w-full h-full">
+                      <img
+                        src=""
+                        data-fallback-list="Gemini_Generated_Image_6b40139616e7f306.jpeg,foto-profil.jpg,foto-profil.jpeg,portrait.jpg"
+                        alt="Foto Fais Amin Nuha (Creator's Vision)"
+                        draggable="false"
+                        class="w-full h-full object-cover object-[50%_30%] select-none pointer-events-none"
+                        style="display:none;"
+                        onload="onBadgePhotoLoaded(this)"
+                        onerror="handlePortraitError(this, true)"
+                      />
+                      <!-- Fallback SVG Creator's Vision (gambar no. 1) -->
+                      <svg viewBox="0 0 320 420" class="w-full h-full object-cover" aria-label="Ilustrasi Creator's Vision Fais Amin Nuha">
+                        <defs>
+                          <radialGradient id="cvFloor" cx="50%" cy="42%" r="68%">
+                            <stop offset="0%" stop-color="#3a3d3f" />
+                            <stop offset="55%" stop-color="#191b1c" />
+                            <stop offset="100%" stop-color="#0b0c0d" />
+                          </radialGradient>
+                        </defs>
+                        <rect width="320" height="420" fill="url(#cvFloor)" />
+                        <text x="160" y="68" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#d4d4d8" opacity="0.88">Creator's</text>
+                        <text x="160" y="138" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="84" fill="#d4d4d8" opacity="0.48">Vision</text>
+                        <!-- Peralatan studio kiri & kanan -->
+                        <g opacity="0.72">
+                          <rect x="20" y="198" width="54" height="40" rx="8" fill="#18181b" stroke="#52525b" />
+                          <circle cx="47" cy="218" r="11" fill="#09090b" stroke="#71717a" />
+                          <rect x="26" y="294" width="66" height="46" rx="4" transform="rotate(-18 59 317)" fill="#141416" stroke="#a1a1aa" />
+                          <rect x="234" y="182" width="70" height="46" rx="5" transform="rotate(24 269 205)" fill="#1f2937" stroke="#9ca3af" />
+                          <rect x="239" y="187" width="60" height="36" rx="3" transform="rotate(24 269 205)" fill="#0f172a" />
+                          <rect x="218" y="266" width="24" height="44" rx="5" transform="rotate(14 230 288)" fill="#27272a" stroke="#52525b" />
+                        </g>
+                        <!-- Siluet Fais tampak atas berjaket hitam -->
+                        <path d="M98 308 C94 242 118 206 160 206 C202 206 226 242 222 308 C218 338 200 350 184 352 L176 420 L144 420 L136 352 C120 350 102 338 98 308 Z" fill="#141517" stroke="#2c2e33" />
+                        <path d="M160 208 L160 320" stroke="#3f3f46" stroke-width="2" />
+                        <rect x="142" y="182" width="36" height="40" rx="12" fill="#d99f76" />
+                        <ellipse cx="160" cy="148" rx="40" ry="48" fill="#e6ae84" />
+                        <path d="M120 138 C122 96 198 92 200 138 C194 118 178 112 160 114 C140 116 126 122 120 138 Z" fill="#111215" />
+                        <ellipse cx="145" cy="148" rx="4.2" ry="3" fill="#23160f" />
+                        <ellipse cx="175" cy="148" rx="4.2" ry="3" fill="#23160f" />
+                        <path d="M148 171 Q160 177 172 171" stroke="#7c4829" stroke-width="2.4" fill="none" stroke-linecap="round" />
+                      </svg>
+                    </div>
+
+                    <!-- Gradasi Atas & Bawah Kontras Tinggi -->
+                    <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/75 to-transparent pointer-events-none"></div>
+                    <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#090604] via-[#090604]/85 to-transparent pointer-events-none"></div>
+
+                    <!-- Header Tipis Dalam Kartu -->
+                    <div class="absolute top-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-white/80 pointer-events-none">
+                      <span id="badge-brand-top" class="tracking-wider uppercase">amin.co.design</span>
+                      <span class="px-2 py-0.5 rounded-full bg-black/50 border border-orange-500/40 text-orange-300">ID • 2026</span>
+                    </div>
+
+                    <!-- Informasi Bawah Dalam Kartu -->
+                    <div class="absolute bottom-3 left-3 right-3 text-center pointer-events-none space-y-1.5">
+                      <p id="badge-name" class="font-display font-extrabold text-base tracking-tight text-white drop-shadow">FAIS AMIN NUHA</p>
+                      <p id="badge-role" class="font-mono text-[10px] tracking-[0.14em] text-orange-300 uppercase">Graphic Designer &amp; Virtual Admin</p>
+                      <div class="flex items-center justify-center gap-1.5 pt-1">
+                        <span id="badge-pill-1" class="px-2.5 py-0.5 rounded-full bg-black/65 border border-white/15 text-[10px] font-mono text-zinc-200">amin.co.design</span>
+                        <span id="badge-pill-2" class="px-2.5 py-0.5 rounded-full bg-orange-500/20 border border-orange-400/40 text-[10px] font-mono text-orange-200">@fzaminn</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar Kontrol Rapi DI BAWAH Kartu Lanyard -->
+            <div class="mt-3 flex flex-wrap items-center justify-center gap-2 max-w-[360px]">
+              <button id="btn-quick-photo" type="button" class="relative px-3 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/35 text-[11px] font-medium text-orange-200 flex items-center gap-1.5 transition cursor-pointer">
+                <span id="photo-hint-dot" class="hidden w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+                <span>Pasang Foto</span>
+              </button>
+              <button id="btn-quick-bg" type="button" class="relative px-3 py-1.5 rounded-xl bg-white/5 hover:bg-orange-500/15 border border-white/15 text-[11px] font-medium text-zinc-200 flex items-center gap-1.5 transition cursor-pointer">
+                <span id="bg-hint-dot" class="hidden w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse"></span>
+                <span>Pasang BG Hero</span>
+              </button>
+              <button id="btn-swing-card" type="button" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-medium text-zinc-300 transition cursor-pointer">
+                Ayunkan
+              </button>
+              <button id="reset-bg-btn" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-[11px] font-medium text-red-200 transition cursor-pointer">
+                Reset BG
+              </button>
+            </div>
+            <p class="mt-2 text-[11px] font-mono text-zinc-500 text-center">Tarik kartu untuk fisika ayunan • Drag &amp; drop foto ke kartu</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticker Marquee Bawah Hero -->
+      <div class="relative z-10 border-y border-orange-500/15 bg-[#090604]/80 backdrop-blur-md py-3 overflow-hidden">
+        <div class="animate-marquee flex items-center gap-8 font-mono text-xs tracking-[0.22em] text-orange-300/75 uppercase">
+          <span>• DESIGN</span><span>• BRANDING</span><span>• CATALOG</span><span>• VIRTUAL ADMIN</span><span>• DATA ENTRY</span><span>• CREATIVE</span><span>• ORGANIZED</span><span>• OPEN FREELANCE</span>
+          <span>• DESIGN</span><span>• BRANDING</span><span>• CATALOG</span><span>• VIRTUAL ADMIN</span><span>• DATA ENTRY</span><span>• CREATIVE</span><span>• ORGANIZED</span><span>• OPEN FREELANCE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 01 / ABOUT & PENDIDIKAN ================= -->
+    <section id="about" class="relative py-20 sm:py-28 bg-[#090604] overflow-hidden">
+      <div class="absolute top-20 left-0 w-[380px] h-[380px] rounded-full bg-orange-600/10 blur-[130px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Header About -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Teks Tentang Saya -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-orange-400">
+              <span>01</span>
+              <span class="w-8 h-px bg-orange-500/60"></span>
+              <span data-i18n="about_eyebrow">PORTFOLIO / ABOUT</span>
+            </div>
+
+            <div class="text-soft-drift">
+              <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+                <span data-i18n="about_title_1">Tentang</span>
+                <span class="about-orange-shimmer ml-2" data-i18n="about_title_2">Saya</span>
+              </h2>
+              <p class="mt-2 font-mono text-xs sm:text-sm text-zinc-400" data-i18n="about_sub">Transforming ideas into clean visuals &amp; structured data</p>
+            </div>
+
+            <p id="about-bio" class="text-soft-drift-delay text-zinc-300 text-sm sm:text-base leading-relaxed">
+              Lulusan S1 Teknik Informatika UNISNU Jepara yang berfokus pada Graphic Design dan Virtual Administration. Menggabungkan pemahaman teknis dengan kreativitas visual untuk membantu bisnis membangun identitas merek (logo, katalog, konten media sosial) sekaligus memastikan operasional administrasi dan pengolahan data berjalan rapi, cepat, dan terstruktur.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="rounded-2xl bg-white/[0.03] border border-orange-500/20 px-4 py-3 flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-orange-400"></span>
+                <span class="text-xs font-medium text-zinc-200" data-i18n="about_pill_1">Visual Brand Rapi</span>
+              </div>
+              <div class="rounded-2xl bg-white/[0.03] border border-orange-500/20 px-4 py-3 flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="text-xs font-medium text-zinc-200" data-i18n="about_pill_2">Data Terstruktur</span>
+              </div>
+              <div class="rounded-2xl bg-white/[0.03] border border-orange-500/20 px-4 py-3 flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                <span class="text-xs font-medium text-zinc-200" data-i18n="about_pill_3">Detail &amp; Responsif</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orbital HUD Circular Portrait Frame (mirip referensi image_845b45.jpg, tema oranye) -->
+          <div class="lg:col-span-6 flex items-center justify-center">
+            <div id="about-parallax-stage" class="relative w-[310px] h-[310px] sm:w-[410px] sm:h-[410px] flex items-center justify-center select-none">
+              <!-- Masked Grid -->
+              <div class="absolute inset-0 rounded-full about-hud-grid pointer-events-none"></div>
+              <!-- Aura Cahaya Oranye -->
+              <div class="absolute inset-10 rounded-full bg-orange-600/20 blur-[65px] pointer-events-none"></div>
+
+              <!-- Ring Orbit SVG -->
+              <svg viewBox="0 0 420 420" class="absolute inset-0 w-full h-full pointer-events-none">
+                <circle cx="210" cy="210" r="176" fill="none" stroke="rgba(255,107,0,0.28)" stroke-width="1.2" stroke-dasharray="4 7" class="orbit-spin-slow" style="transform-origin:210px 210px;" />
+                <circle cx="210" cy="210" r="154" fill="none" stroke="rgba(255,146,43,0.18)" stroke-width="1" />
+                <ellipse cx="210" cy="210" rx="194" ry="122" fill="none" stroke="rgba(255,107,0,0.2)" stroke-width="1" transform="rotate(-24 210 210)" class="orbit-spin-rev" style="transform-origin:210px 210px;" />
+                <ellipse cx="210" cy="210" rx="188" ry="130" fill="none" stroke="rgba(255,179,102,0.14)" stroke-width="1" transform="rotate(32 210 210)" />
+                <!-- Siku Viewfinder Kiri Atas -->
+                <path d="M52 128 L44 92 L82 86" fill="none" stroke="#ff7b1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+                <!-- Titik Satelit -->
+                <circle cx="338" cy="86" r="4" fill="#ff922b" />
+                <circle cx="72" cy="316" r="3" fill="#ff6b00" opacity="0.8" />
+              </svg>
+
+              <!-- Indeks 01 / 04 -->
+              <div data-parallax="10" class="absolute top-5 right-6 font-mono text-[11px] tracking-[0.18em] text-orange-300/75 pointer-events-none">01 / 04</div>
+
+              <!-- Foto Lingkaran Beranimasi -->
+              <div data-parallax="14" class="relative w-[228px] h-[228px] sm:w-[292px] sm:h-[292px] rounded-full p-1.5 bg-gradient-to-br from-orange-500/70 via-orange-900/30 to-amber-400/50 shadow-[0_0_55px_-12px_rgba(255,107,0,0.5)]">
+                <div class="about-photo-float relative w-full h-full rounded-full overflow-hidden bg-[#140b06] border border-orange-500/30">
+                  <div id="about-portrait-container" class="w-full h-full">
+                    <img
+                      src=""
+                      data-fallback-list="Gemini_Generated_Image_6b40139616e7f306.jpeg,foto-profil.jpg,foto-profil.jpeg,portrait.jpg"
+                      alt="Foto Lingkaran Fais Amin Nuha (Creator's Vision)"
+                      class="w-full h-full object-cover object-[50%_28%]"
+                      style="display:none;"
+                      onload="onAboutPhotoLoaded(this)"
+                      onerror="handlePortraitError(this, false)"
+                    />
+                    <!-- Fallback SVG Creator's Vision (gambar no. 1) -->
+                    <svg viewBox="0 0 320 320" class="w-full h-full object-cover" aria-label="Portrait Creator's Vision Fais Amin Nuha">
+                      <defs>
+                        <radialGradient id="aboutCvGlow" cx="50%" cy="42%" r="65%">
+                          <stop offset="0%" stop-color="#3f4346" />
+                          <stop offset="58%" stop-color="#18191b" />
+                          <stop offset="100%" stop-color="#090a0b" />
+                        </radialGradient>
+                      </defs>
+                      <rect width="320" height="320" fill="url(#aboutCvGlow)" />
+                      <text x="160" y="62" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15" fill="#d4d4d8" opacity="0.82">Creator's</text>
+                      <text x="160" y="132" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="82" fill="#e4e4e7" opacity="0.38">Vision</text>
+                      <rect x="24" y="180" width="46" height="34" rx="6" fill="#18181b" stroke="#52525b" opacity="0.7" />
+                      <rect x="246" y="176" width="54" height="34" rx="4" transform="rotate(20 273 193)" fill="#1e293b" stroke="#94a3b8" opacity="0.7" />
+                      <path d="M84 320 C88 232 118 198 160 198 C202 198 232 232 236 320 Z" fill="#131416" stroke="#2f3237" />
+                      <path d="M160 202 L160 318" stroke="#3f3f46" stroke-width="2" />
+                      <rect x="143" y="168" width="34" height="38" rx="11" fill="#d99f76" />
+                      <ellipse cx="160" cy="134" rx="40" ry="47" fill="#e6ae84" />
+                      <path d="M120 124 C122 83 198 79 200 124 C194 103 179 97 160 99 C140 101 126 107 120 124 Z" fill="#121316" />
+                      <ellipse cx="145" cy="134" rx="4" ry="3" fill="#23160f" />
+                      <ellipse cx="175" cy="134" rx="4" ry="3" fill="#23160f" />
+                      <path d="M149 156 Q160 163 171 156" stroke="#7c4829" stroke-width="2.4" fill="none" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <!-- Overlay Vignette Hangat -->
+                  <div class="absolute inset-0 bg-gradient-to-tr from-[#090604]/55 via-transparent to-orange-500/18 pointer-events-none"></div>
+                  <!-- Reticle kecil kanan bawah foto -->
+                  <div class="absolute bottom-8 right-10 w-7 h-7 rounded-full border border-orange-300/60 flex items-center justify-center pointer-events-none">
+                    <div class="w-1.5 h-1.5 rounded-full bg-orange-300"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Pill Kanan Atas -->
+              <div data-parallax="22" class="hud-pill-a absolute top-14 sm:top-16 right-1 sm:right-2 px-3.5 py-1.5 rounded-xl bg-[#0d0805]/90 border border-orange-500/45 shadow-[0_8px_28px_rgba(0,0,0,0.65)] backdrop-blur-md flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse shadow-[0_0_8px_#ff6b00]"></span>
+                <span class="font-mono text-[10px] sm:text-[11px] font-semibold tracking-wider text-orange-100 uppercase">AVAILABLE FOR WORK</span>
+              </div>
+
+              <!-- Floating Pill Kiri Bawah -->
+              <div data-parallax="24" class="hud-pill-b absolute bottom-12 sm:bottom-14 left-0 sm:left-1 px-3.5 py-2 rounded-xl bg-[#0d0805]/90 border border-orange-500/40 shadow-[0_8px_28px_rgba(0,0,0,0.65)] backdrop-blur-md flex items-center gap-2">
+                <span class="font-mono text-xs font-bold text-orange-400">&lt;/&gt;</span>
+                <span class="font-mono text-[10px] sm:text-[11px] text-zinc-200 tracking-wide">design / admin / repeat</span>
+              </div>
+
+              <!-- Koordinat Jepara -->
+              <div id="about-coord" data-parallax="8" class="absolute bottom-4 right-8 font-mono text-[11px] tracking-[0.16em] text-orange-300/65">+ 06° 35'</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Perjalanan Pendidikan Zig-Zag -->
+        <div class="mt-24 sm:mt-28">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-orange-400 mb-2">LEARNING PATH</p>
+              <h3 class="font-display font-bold text-2xl sm:text-4xl text-white">
+                <span data-i18n="edu_title_1">Perjalanan</span>
+                <span class="text-orange-400 ml-1.5" data-i18n="edu_title_2">Pendidikan</span>
+              </h3>
+            </div>
+            <span class="font-mono text-xs text-zinc-500 px-3 py-1 rounded-full border border-orange-500/20 bg-white/[0.02]">01 — 04</span>
+          </div>
+
+          <div class="relative">
+            <svg id="edu-svg-layer" class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible"></svg>
+            <div id="edu-grid" class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-y-12 lg:gap-x-16">
+              <!-- Di-render oleh JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 / SKILLS (PCB CIRCUIT HUB) ================= -->
+    <section id="skills" class="relative py-20 sm:py-28 bg-[#0b0704] border-y border-orange-500/10 overflow-hidden">
+      <div class="absolute inset-0 bg-tech-grid opacity-55 pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-orange-400 mb-3">
+            <span>02</span>
+            <span class="w-8 h-px bg-orange-500/60"></span>
+            <span data-i18n="skills_eyebrow">MY SKILLS</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+            <span data-i18n="skills_title_1">SKILL</span>
+            <span class="text-orange-400 ml-2" data-i18n="skills_title_2">STACK</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-zinc-400" data-i18n="skills_sub">Perangkat desain grafis &amp; administrasi virtual yang saya gunakan sehari-hari.</p>
+        </div>
+
+        <div id="pcb-container" class="relative max-w-6xl mx-auto">
+          <!-- Layer Jalur SVG Dinamis -->
+          <svg id="pcb-svg" class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible"></svg>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Kiri: 5 Skill Desain -->
+            <div class="lg:col-span-4 space-y-3.5">
+              <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange-300/80 mb-2 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-orange-400"></span>
+                <span>Graphic Design Tools (5)</span>
+              </p>
+              <div id="pcb-left-col" class="space-y-3"></div>
+            </div>
+
+            <!-- Tengah: Chip PCB Hub -->
+            <div class="lg:col-span-4 flex items-center justify-center py-4 lg:py-0">
+              <div id="pcb-hub-card" class="relative w-48 h-48 sm:w-52 sm:h-52 rounded-[32px] bg-gradient-to-br from-[#1d1108] to-[#0d0805] border border-orange-500/45 shadow-[0_0_65px_-14px_rgba(255,107,0,0.48)] flex flex-col items-center justify-center text-center p-5">
+                <div class="absolute inset-2.5 rounded-[24px] border border-dashed border-orange-500/30 pointer-events-none"></div>
+                <span class="font-mono text-2xl sm:text-3xl font-bold text-orange-400 drop-shadow-[0_0_12px_rgba(255,107,0,0.75)]">&lt;/&gt;</span>
+                <p class="mt-2 font-display font-extrabold text-base tracking-wider text-white">SKILL HUB</p>
+                <p class="mt-1 font-mono text-[10px] tracking-[0.16em] text-orange-300/75 uppercase">Design &amp; Admin</p>
+              </div>
+            </div>
+
+            <!-- Kanan: 3 Skill Admin -->
+            <div class="lg:col-span-4 space-y-3.5">
+              <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-amber-300/80 mb-2 flex items-center gap-2 lg:justify-end">
+                <span>Virtual Admin Tools (3)</span>
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              </p>
+              <div id="pcb-right-col" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 / PROJECTS (6 STUDI KASUS + FILTER + KELOLA) ================= -->
+    <section id="projects" class="relative py-20 sm:py-28 bg-[#090604] overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-orange-400 mb-3">
+              <span>03</span>
+              <span class="w-8 h-px bg-orange-500/60"></span>
+              <span data-i18n="work_eyebrow">WORK / SHOWCASE</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+              <span data-i18n="work_title_1">Project</span>
+              <span class="text-orange-400 ml-2" data-i18n="work_title_2">Pilihan Karya Saya</span>
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-zinc-400" data-i18n="work_sub">Kumpulan studi kasus desain merek, konten digital, dan sistem administrasi.</p>
+          </div>
+
+          <button id="btn-manage-projects" type="button" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/40 text-xs sm:text-sm font-medium text-orange-200 flex items-center gap-2 transition cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"></path></svg>
+            <span data-i18n="btn_manage_proj">Kelola &amp; Tambah Proyek</span>
+          </button>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div id="project-filters" class="flex flex-wrap items-center gap-2 mb-8"></div>
+
+        <!-- Grid Kartu Proyek -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ================= 04 / LAYANAN PRODUK (DARK ORANGE COHESIVE) ================= -->
+    <section id="product" class="relative py-20 sm:py-28 bg-[#0b0704] border-y border-orange-500/10 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-orange-400 mb-3">
+            <span>04</span>
+            <span class="w-8 h-px bg-orange-500/60"></span>
+            <span data-i18n="srv_eyebrow">SERVICES / AMIN.CO.DESIGN</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+            <span data-i18n="srv_title_1">Layanan</span>
+            <span class="text-orange-400 ml-2" data-i18n="srv_title_2">Produk</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-zinc-400" data-i18n="srv_sub">Pilih kebutuhan visual atau operasional Anda — fleksibel untuk UMKM, brand personal, maupun remote work.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+          <!-- Layanan 1: Graphic Design -->
+          <div class="glass-card rounded-[26px] overflow-hidden flex flex-col">
+            <div class="relative h-44 bg-gradient-to-br from-[#2a1305] via-[#1b0d05] to-[#0f0804] border-b border-orange-500/20 p-6 flex items-center justify-between overflow-hidden">
+              <div class="absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-orange-500/20 blur-[55px]"></div>
+              <div class="relative z-10 space-y-2 max-w-[68%]">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-500/20 border border-orange-500/40 font-mono text-[10px] text-orange-300 uppercase">01 / Graphic Design</span>
+                <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white">Visual Brand &amp; Konten Kreatif</h3>
+                <p class="text-xs text-zinc-400">Photoshop • CorelDRAW • Illustrator • Canva • CapCut</p>
+              </div>
+              <div class="relative z-10 w-20 h-20 rounded-2xl bg-orange-500/15 border border-orange-400/35 flex items-center justify-center shadow-[0_0_30px_rgba(255,107,0,0.28)] shrink-0">
+                <svg viewBox="0 0 24 24" class="w-9 h-9 text-orange-300" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <p class="text-sm text-zinc-300 leading-relaxed">Membantu bisnis tampil lebih profesional melalui identitas visual konsisten dan materi promosi yang siap pakai untuk cetak maupun media sosial.</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-zinc-300">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>Logo &amp; Brand Kit</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>Feed &amp; Carousel Instagram</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>Katalog Produk &amp; Brosur</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>Poster Promo &amp; Banner</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>Product Manipulation</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>Short Video / Reels CapCut</li>
+                </ul>
+              </div>
+              <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p class="font-mono text-[10px] uppercase text-zinc-500">Estimasi mulai</p>
+                  <p class="font-display font-bold text-xl text-white">Rp50.000</p>
+                </div>
+                <a id="service-wa-design" href="https://wa.me/6282324107231" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-[#090604] font-semibold text-xs sm:text-sm transition flex items-center gap-2">
+                  <span>Order via WhatsApp</span>
+                  <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layanan 2: Virtual Admin -->
+          <div class="glass-card rounded-[26px] overflow-hidden flex flex-col">
+            <div class="relative h-44 bg-gradient-to-br from-[#231407] via-[#170e07] to-[#0f0804] border-b border-orange-500/20 p-6 flex items-center justify-between overflow-hidden">
+              <div class="absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-amber-500/18 blur-[55px]"></div>
+              <div class="relative z-10 space-y-2 max-w-[68%]">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 font-mono text-[10px] text-amber-200 uppercase">02 / Virtual Admin</span>
+                <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white">Manajemen Data &amp; Dokumen</h3>
+                <p class="text-xs text-zinc-400">Microsoft Word • Excel • PowerPoint</p>
+              </div>
+              <div class="relative z-10 w-20 h-20 rounded-2xl bg-amber-500/12 border border-amber-400/35 flex items-center justify-center shadow-[0_0_30px_rgba(245,158,11,0.22)] shrink-0">
+                <svg viewBox="0 0 24 24" class="w-9 h-9 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <path d="M3 9h18M9 21V9"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <p class="text-sm text-zinc-300 leading-relaxed">Membantu merapikan operasional administrasi harian, mengolah laporan keuangan atau stok otomatis, serta menyusun dokumen &amp; presentasi bisnis yang profesional.</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-zinc-300">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Input &amp; Rapikan Data Excel</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Rekap Order, Stok &amp; Keuangan</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Template Invoice &amp; Nota</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Company Profile &amp; Pitch Deck</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Formatting Laporan / Dokumen</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Support Admin Online Remote</li>
+                </ul>
+              </div>
+              <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p class="font-mono text-[10px] uppercase text-zinc-500">Estimasi mulai</p>
+                  <p class="font-display font-bold text-xl text-white">Rp75.000</p>
+                </div>
+                <a id="service-wa-admin" href="https://wa.me/6282324107231" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-orange-500/20 border border-orange-400/40 text-orange-100 font-semibold text-xs sm:text-sm transition flex items-center gap-2">
+                  <span>Diskusi via WhatsApp</span>
+                  <svg viewBox="0 0 24 24" class="w-4 h-4 text-orange-300" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 / CONTACT & BUKU TAMU AMAN ================= -->
+    <section id="contact" class="relative py-20 sm:py-28 bg-[#090604] overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+        <!-- Direct Contact Cards -->
+        <div>
+          <div class="mb-10">
+            <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-orange-400 mb-3">
+              <span>05</span>
+              <span class="w-8 h-px bg-orange-500/60"></span>
+              <span data-i18n="contact_eyebrow">SAY HELLO</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+              <span data-i18n="contact_title_1">Mari</span>
+              <span class="text-orange-400 ml-2" data-i18n="contact_title_2">Terhubung</span>
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-zinc-400" data-i18n="contact_sub">Terbuka untuk proyek freelance, kolaborasi kreatif, dan posisi remote admin.</p>
+          </div>
+
+          <div id="contact-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- Moderated Guestbook -->
+        <div class="glass-card rounded-[28px] p-6 sm:p-8 lg:p-10">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <div>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                <span data-i18n="gb_title_1">Buka</span>
+                <span class="text-orange-400 ml-1" data-i18n="gb_title_2">percakapan.</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1" data-i18n="gb_sub">Tinggalkan pesan, kesan, atau salam kolaborasi (dilengkapi filter anti-spam otomatis).</p>
+            </div>
+            <span id="gb-count-badge" class="px-3.5 py-1.5 rounded-full bg-orange-500/12 border border-orange-500/30 font-mono text-xs text-orange-300">0 Pesan</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Form Komentar -->
+            <form id="guestbook-form" class="lg:col-span-5 space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="gb-name" class="text-xs font-mono text-zinc-400 uppercase">Nama</label>
+                  <span id="gb-name-count" class="text-[11px] font-mono text-zinc-500">0/40</span>
+                </div>
+                <input id="gb-name" type="text" maxlength="40" placeholder="Nama lengkap / panggilan" required class="w-full px-4 py-2.5 rounded-xl bg-black/45 border border-white/10 focus:border-orange-500/60 focus:outline-none text-sm text-white placeholder-zinc-600 transition" />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="gb-msg" class="text-xs font-mono text-zinc-400 uppercase">Komentar</label>
+                  <span id="gb-msg-count" class="text-[11px] font-mono text-zinc-500">0/280</span>
+                </div>
+                <textarea id="gb-msg" rows="4" maxlength="280" placeholder="Tulis pesan atau apresiasi yang ingin disampaikan..." required class="w-full px-4 py-2.5 rounded-xl bg-black/45 border border-white/10 focus:border-orange-500/60 focus:outline-none text-sm text-white placeholder-zinc-600 resize-none transition"></textarea>
+              </div>
+
+              <!-- Upload Foto Profil Opsional -->
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.03] border border-dashed border-orange-500/25">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div id="gb-avatar-preview" class="w-10 h-10 rounded-full bg-orange-500/15 border border-orange-500/35 flex items-center justify-center text-orange-300 text-xs font-mono overflow-hidden shrink-0">IMG</div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-medium text-zinc-200 truncate">Foto profil (opsional)</p>
+                    <p class="text-[10px] text-zinc-500">JPG/PNG/WEBP, otomatis diperkecil</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <label for="gb-avatar-input" class="px-3 py-1.5 rounded-lg bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/40 text-[11px] font-medium text-orange-200 cursor-pointer transition">Pilih</label>
+                  <input id="gb-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                  <button id="gb-avatar-clear" type="button" class="hidden px-2 py-1.5 rounded-lg bg-white/5 text-[11px] text-zinc-400 hover:text-red-300 transition">Hapus</button>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-[#090604] font-semibold text-sm shadow-[0_8px_24px_-6px_rgba(255,107,0,0.6)] transition cursor-pointer">
+                Kirim Komentar
+              </button>
+            </form>
+
+            <!-- Daftar Komentar -->
+            <div id="gb-comments-list" class="lg:col-span-7 space-y-3.5 max-h-[430px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-orange-500/15 bg-[#070403] py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+      <p>© 2026 <span id="footer-name" class="text-orange-300">Fais Amin Nuha</span> • <span id="footer-brand">amin.co.design</span></p>
+      <p>Graphic Designer &amp; Virtual Admin • Jepara, Indonesia</p>
+    </div>
+  </footer>
+
+  <!-- ================= TOMBOL FLOATING: UBAH DATA & FOTO ================= -->
+  <button id="fab-edit-btn" type="button" class="fixed bottom-5 left-5 z-30 px-4 py-2.5 rounded-2xl bg-[#160d07]/95 hover:bg-orange-500/20 border border-orange-500/45 text-xs font-semibold text-orange-200 shadow-[0_12px_36px_rgba(0,0,0,0.75)] backdrop-blur-xl flex items-center gap-2 transition cursor-pointer">
+    <svg viewBox="0 0 24 24" class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+    <span>Ubah Data &amp; Foto</span>
+  </button>
+
+  <!-- ================= SLIDE-OVER DRAWER (PROFIL, KELOLA PROYEK, EKSPOR PERMANEN) ================= -->
+  <div id="drawer-backdrop" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"></div>
+  <aside id="data-drawer" class="drawer-panel fixed top-0 right-0 bottom-0 z-50 w-full max-w-lg bg-[#100906] border-l border-orange-500/30 shadow-2xl flex flex-col">
+    <div class="p-5 border-b border-orange-500/15 flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-bold text-lg text-white">Editor Portofolio</h3>
+        <p class="text-[11px] font-mono text-zinc-400">Ubah profil, foto, proyek &amp; ekspor HTML permanen</p>
+      </div>
+      <button id="drawer-close-btn" type="button" aria-label="Tutup Editor" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 transition cursor-pointer">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+
+    <!-- Tab Navigasi Drawer -->
+    <div class="grid grid-cols-3 gap-1.5 p-3 border-b border-white/10 bg-black/25">
+      <button id="tab-btn-profile" type="button" class="py-2 rounded-xl text-xs font-semibold bg-orange-500/20 text-orange-200 border border-orange-500/40 cursor-pointer transition">Profil &amp; Foto</button>
+      <button id="tab-btn-projects" type="button" class="py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white border border-transparent cursor-pointer transition">Kelola Proyek</button>
+      <button id="tab-btn-export" type="button" class="py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white border border-transparent cursor-pointer transition">Ekspor / Reset</button>
+    </div>
+
+    <!-- Isi Tab -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- TAB 1: PROFIL & FOTO -->
+      <div id="tab-panel-profile" class="space-y-4">
+        <!-- Upload Foto Portrait & Background -->
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-orange-500/20 space-y-3">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-orange-300">Foto Utama &amp; Background</p>
+          <p class="text-[11px] text-zinc-400 leading-relaxed">
+            Default ID Card &amp; Tentang Saya: <code class="text-orange-200 break-all">Gemini_Generated_Image_6b40139616e7f306_2.jpeg</code><br />
+            Default BG Hero: <code class="text-orange-200 break-all">Gemini_Generated_Image_dfdd8e0285134e28.jpeg</code>
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <label for="inp-portrait-file" class="px-3.5 py-2 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/40 text-xs font-medium text-orange-100 cursor-pointer transition">Upload Foto Lanyard &amp; About</label>
+            <input id="inp-portrait-file" type="file" accept="image/*" class="hidden" />
+            <button id="btn-reset-portrait" type="button" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-zinc-300 cursor-pointer transition">Reset</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <label for="inp-herobg-file" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-orange-500/20 border border-white/15 text-xs font-medium text-zinc-100 cursor-pointer transition">Upload BG Halaman 1</label>
+            <input id="inp-herobg-file" type="file" accept="image/*" class="hidden" />
+            <button id="btn-reset-herobg" type="button" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-zinc-300 cursor-pointer transition">Reset BG</button>
+          </div>
+          <div class="pt-1">
+            <div class="flex justify-between text-[11px] font-mono text-zinc-400 mb-1">
+              <label for="inp-darkness">Tingkat Gelap BG Hero</label>
+              <span id="inp-darkness-val">62%</span>
+            </div>
+            <input id="inp-darkness" type="range" min="15" max="90" value="62" class="w-full accent-orange-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inp-name" class="block text-[11px] font-mono text-zinc-400 mb-1">Nama Lengkap</label>
+            <input id="inp-name" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 focus:border-orange-500/60 focus:outline-none text-xs text-white" />
+          </div>
+          <div>
+            <label for="inp-brand" class="block text-[11px] font-mono text-zinc-400 mb-1">Brand / Studio</label>
+            <input id="inp-brand" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 focus:border-orange-500/60 focus:outline-none text-xs text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label for="inp-roles" class="block text-[11px] font-mono text-zinc-400 mb-1">Role Bergantian (pisahkan koma)</label>
+          <input id="inp-roles" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 focus:border-orange-500/60 focus:outline-none text-xs text-white" />
+        </div>
+
+        <div>
+          <label for="inp-bio" class="block text-[11px] font-mono text-zinc-400 mb-1">Bio Hero (maks 3 baris)</label>
+          <textarea id="inp-bio" rows="3" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 focus:border-orange-500/60 focus:outline-none text-xs text-white"></textarea>
+        </div>
+
+        <div>
+          <label for="inp-about" class="block text-[11px] font-mono text-zinc-400 mb-1">Deskripsi Tentang Saya</label>
+          <textarea id="inp-about" rows="4" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 focus:border-orange-500/60 focus:outline-none text-xs text-white"></textarea>
+        </div>
+
+        <div>
+          <label for="inp-location" class="block text-[11px] font-mono text-zinc-400 mb-1">Lokasi</label>
+          <input id="inp-location" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 focus:border-orange-500/60 focus:outline-none text-xs text-white" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inp-email" class="block text-[11px] font-mono text-zinc-400 mb-1">Email</label>
+            <input id="inp-email" type="email" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 focus:border-orange-500/60 focus:outline-none text-xs text-white" />
+          </div>
+          <div>
+            <label for="inp-wa" class="block text-[11px] font-mono text-zinc-400 mb-1">No. WhatsApp</label>
+            <input id="inp-wa" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 focus:border-orange-500/60 focus:outline-none text-xs text-white" />
+          </div>
+          <div>
+            <label for="inp-ig" class="block text-[11px] font-mono text-zinc-400 mb-1">Instagram (tanpa @)</label>
+            <input id="inp-ig" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 focus:border-orange-500/60 focus:outline-none text-xs text-white" />
+          </div>
+          <div>
+            <label for="inp-tiktok" class="block text-[11px] font-mono text-zinc-400 mb-1">TikTok (tanpa @)</label>
+            <input id="inp-tiktok" type="text" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 focus:border-orange-500/60 focus:outline-none text-xs text-white" />
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Riwayat Pendidikan</p>
+          <input id="inp-edu-1" type="text" placeholder="Jenjang 1 (MI/SD)" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs text-white" />
+          <input id="inp-edu-2" type="text" placeholder="Jenjang 2 (MTs/SMP)" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs text-white" />
+          <input id="inp-edu-3" type="text" placeholder="Jenjang 3 (SMK/SMA)" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs text-white" />
+          <input id="inp-edu-4" type="text" placeholder="Jenjang 4 (Universitas)" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs text-white" />
+        </div>
+
+        <button id="btn-save-profile" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-[#090604] font-semibold text-sm transition cursor-pointer">
+          Simpan Perubahan Profil
+        </button>
+      </div>
+
+      <!-- TAB 2: KELOLA PROYEK -->
+      <div id="tab-panel-projects" class="hidden space-y-5">
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-orange-500/20 space-y-3">
+          <div class="flex items-center justify-between">
+            <p id="proj-form-heading" class="font-mono text-[11px] uppercase tracking-wider text-orange-300">Tambah Proyek Baru</p>
+            <button id="btn-proj-cancel" type="button" class="hidden text-[11px] text-zinc-400 hover:text-white cursor-pointer">Batal Edit</button>
+          </div>
+          <input id="proj-edit-id" type="hidden" />
+          <input id="proj-title" type="text" placeholder="Judul Proyek (contoh: Rebranding Kopi Jepara)" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="proj-category" class="px-3 py-2 rounded-xl bg-[#0e0805] border border-white/10 text-xs text-white">
+              <option value="Graphic Design">Graphic Design</option>
+              <option value="Social Media & Video">Social Media &amp; Video</option>
+              <option value="Virtual Admin">Virtual Admin</option>
+            </select>
+            <input id="proj-year" type="text" placeholder="Tahun (2026)" class="px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs text-white" />
+          </div>
+          <input id="proj-client" type="text" placeholder="Klien / Brand (contoh: UMKM Lokal Jepara)" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs text-white" />
+          <textarea id="proj-desc" rows="2" placeholder="Deskripsi singkat proyek..." class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs text-white"></textarea>
+          <input id="proj-tools" type="text" placeholder="Tools (pisahkan koma: Photoshop, Canva)" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs text-white" />
+          <input id="proj-deliverables" type="text" placeholder="Output / Deliverables (pisahkan koma)" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs text-white" />
+          <input id="proj-link" type="url" placeholder="Link karya eksternal (Drive / IG / Behance - opsional)" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs text-white" />
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="proj-img-file" class="px-3 py-1.5 rounded-lg bg-orange-500/20 border border-orange-500/40 text-[11px] text-orange-100 cursor-pointer">Upload Gambar Karya</label>
+            <input id="proj-img-file" type="file" accept="image/*" class="hidden" />
+            <input id="proj-img-url" type="text" placeholder="atau tempel URL gambar..." class="flex-1 min-w-[140px] px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/10 text-[11px] text-white" />
+          </div>
+          <div id="proj-img-preview" class="hidden rounded-xl overflow-hidden border border-white/10 h-28 bg-black/40"></div>
+          <button id="btn-proj-save" type="button" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-[#090604] font-semibold text-xs transition cursor-pointer">Simpan Proyek</button>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Daftar Proyek Saat Ini</p>
+          <button id="btn-copy-proj-json" type="button" class="text-[11px] font-mono text-orange-300 hover:text-orange-200 underline cursor-pointer">Salin JSON Proyek</button>
+        </div>
+        <div id="drawer-projects-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- TAB 3: EKSPOR HTML PERMANEN & CADANGKAN -->
+      <div id="tab-panel-export" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-orange-500/10 border border-orange-500/35 space-y-3">
+          <p class="font-display font-bold text-sm text-orange-200">Unduh HTML Permanen (Mandiri)</p>
+          <p class="text-xs text-zinc-300 leading-relaxed">Tombol ini menanamkan seluruh foto yang sudah Anda upload, teks profil, dan daftar proyek langsung ke satu file <code class="text-orange-300">index.html</code> mandiri agar tampil permanen di semua perangkat pengunjung.</p>
+          <button id="btn-export-html" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-[#090604] font-semibold text-xs sm:text-sm transition cursor-pointer">
+            Unduh index.html Permanen
+          </button>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-3">
+          <p class="font-mono text-[11px] uppercase text-zinc-400">Cadangkan / Pulihkan Data JSON</p>
+          <button id="btn-export-json" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs text-white cursor-pointer transition">Unduh Cadangan (.json)</button>
+          <label for="inp-import-json" class="block w-full py-2.5 rounded-xl bg-white/5 hover:bg-orange-500/15 border border-dashed border-orange-500/35 text-xs text-center text-orange-200 cursor-pointer transition">Import File Cadangan (.json)</label>
+          <input id="inp-import-json" type="file" accept=".json,application/json" class="hidden" />
+        </div>
+
+        <div class="p-4 rounded-2xl bg-red-500/5 border border-red-500/25 space-y-3">
+          <p class="font-mono text-[11px] uppercase text-red-300">Reset ke Pengaturan Awal</p>
+          <p class="text-xs text-zinc-400">Menghapus perubahan lokal di browser ini dan mengembalikan data standar Fais Amin Nuha.</p>
+          <button id="btn-reset-all" type="button" class="w-full py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-xs font-medium text-red-200 cursor-pointer transition">Reset Semua Data Lokal</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MODAL DETAIL PROYEK ================= -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#120b07] border border-orange-500/35 shadow-2xl">
+      <button id="pm-close" type="button" aria-label="Tutup Detail" class="sticky top-4 float-right mr-4 mt-4 z-20 w-9 h-9 rounded-full bg-black/75 border border-white/15 flex items-center justify-center text-zinc-200 hover:border-orange-500/60 transition cursor-pointer">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+      </button>
+      <div id="pm-visual" class="w-full h-56 sm:h-64 bg-[#1a0e07] overflow-hidden border-b border-orange-500/15 clear-both"></div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <span id="pm-category" class="px-2.5 py-1 rounded-full bg-orange-500/20 border border-orange-500/40 text-orange-300"></span>
+          <span id="pm-meta" class="text-zinc-400"></span>
+        </div>
+        <h3 id="pm-title" class="font-display font-extrabold text-2xl sm:text-3xl text-white"></h3>
+        <p id="pm-desc" class="text-sm text-zinc-300 leading-relaxed"></p>
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-2">Tools Digunakan</p>
+          <div id="pm-tools" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-2">Deliverables / Output</p>
+          <ul id="pm-deliverables" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300"></ul>
+        </div>
+        <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-end gap-3">
+          <a id="pm-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-[#090604] font-semibold text-xs sm:text-sm transition">Buka Karya Eksternal ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input File Cepat di Luar Drawer -->
+  <input id="quick-portrait-input" type="file" accept="image/*" class="hidden" />
+  <input id="quick-herobg-input" type="file" accept="image/*" class="hidden" />
+
+  <!-- Container Notifikasi Toast (pengganti alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- ================= MAIN SCRIPT ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'fais_portfolio_state_v5';
+      const PREV_STORAGE_KEY = 'fais_portfolio_state_v4';
+      const PRIMARY_PORTRAIT_FILE = 'Gemini_Generated_Image_6b40139616e7f306_2.jpeg';
+      const PRIMARY_HERO_BG_FILE = 'Gemini_Generated_Image_dfdd8e0285134e28.jpeg';
+
+      const PRIMARY_PORTRAIT_FILE = 'Gemini_Generated_Image_f2c723e16fdc4dab_2.jpeg';
+      const PRIMARY_HERO_BG_FILE = 'Gemini_Generated_Image_6b40139616e7f306.jpeg';
+
+      // ---------- Helper Keamanan & Penyimpanan ----------
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function sanitizeUrl(url) {
+        const s = String(url || '').trim();
+        if (!s) return '';
+        if (s.startsWith('#') || s.startsWith('mailto:') || s.startsWith('tel:')) return s;
+        if (s.startsWith('https://') || s.startsWith('http://')) return s;
+        if (s.startsWith('data:image/')) return s;
+        return '';
+      }
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(key) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, val) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, val);
+            return true;
+          }
+        } catch (e) {
+          showToast('Penyimpanan browser penuh. Gunakan "Unduh index.html Permanen" untuk menyimpan semua foto.', 'warn');
+        }
+        return false;
+      }
+
+      function safeRemoveStorage(key) {
+        try {
+          if (window.localStorage) window.localStorage.removeItem(key);
+        } catch (e) {
+          // Abaikan jika storage diblokir di iframe
+        }
+      }
+
+      function copyToClipboard(text, label) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast((label || 'Teks') + ' berhasil disalin!', 'success');
+        } catch (e) {
+          showToast('Gagal menyalin otomatis. Silakan salin manual.', 'error');
+        }
+      }
+
+      function showToast(msg, type) {
+        const wrap = document.getElementById('toast-container');
+        if (!wrap) return;
+        const t = document.createElement('div');
+        const palette =
+          type === 'error'
+            ? 'bg-red-950/95 border-red-500/50 text-red-100'
+            : type === 'warn'
+            ? 'bg-amber-950/95 border-amber-500/50 text-amber-100'
+            : 'bg-[#1a0f08]/95 border-orange-500/50 text-orange-100';
+        t.className = 'pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl text-xs font-medium backdrop-blur-xl transition-all duration-300 translate-y-2 opacity-0 ' + palette;
+        t.textContent = msg;
+        wrap.appendChild(t);
+        requestAnimationFrame(function () {
+          t.classList.remove('translate-y-2', 'opacity-0');
+        });
+        setTimeout(function () {
+          t.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(function () {
+            if (t.parentNode) t.parentNode.removeChild(t);
+          }, 320);
+        }, 3200);
+      }
+
+      function compressImageFile(file, maxWidth, quality, cb) {
+        if (!file) {
+          showToast('File gambar tidak ditemukan.', 'error');
+          return;
+        }
+        var isImage = (file.type && file.type.startsWith('image/')) || /\.(jpe?g|png|webp|gif)$/i.test(file.name || '');
+        if (!isImage) {
+          showToast('Pilih file gambar yang valid (JPG, PNG, atau WEBP).', 'error');
+          return;
+        }
+        var reader = new FileReader();
+        reader.onerror = function () {
+          showToast('Gagal membaca file gambar.', 'error');
+        };
+        reader.onload = function (ev) {
+          var rawDataUrl = ev && ev.target ? ev.target.result : '';
+          if (!rawDataUrl) {
+            showToast('Data gambar kosong.', 'error');
+            return;
+          }
+          var img = new Image();
+          img.onerror = function () {
+            cb(rawDataUrl);
+          };
+          img.onload = function () {
+            try {
+              var ratio = img.width > maxWidth ? maxWidth / img.width : 1;
+              var canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(img.width * ratio));
+              canvas.height = Math.max(1, Math.round(img.height * ratio));
+              var ctx = canvas.getContext('2d');
+              if (!ctx) {
+                cb(rawDataUrl);
+                return;
+              }
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              var out = canvas.toDataURL('image/jpeg', quality);
+              cb(out || rawDataUrl);
+            } catch (err) {
+              cb(rawDataUrl);
+            }
+          };
+          img.src = rawDataUrl;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ---------- Data Default Fais Amin Nuha ----------
+      const DEFAULT_PROJECTS = [
+        {
+          id: 'proj-1',
+          title: 'Identitas Visual & Brand Kit amin.co.design',
+          category: 'Graphic Design',
+          client: 'Personal Studio',
+          year: '2026',
+          desc: 'Sistem identitas visual bertema dark obsidian & neon orange untuk studio freelance, mencakup logo, tipografi, grid konten, dan template kartu nama digital.',
+          tools: ['Adobe Illustrator', 'Photoshop', 'CorelDRAW'],
+          deliverables: ['Logo Utama & Monogram', 'Palet Warna & Tipografi', 'Template Cover Portofolio', 'Brand Guidelines Ringkas'],
+          mockupType: 'brand',
+          imageUrl: '',
+          link: ''
+        },
+        {
+          id: 'proj-2',
+          title: 'Katalog Produk Digital & Cetak Furniture Jepara',
+          category: 'Graphic Design',
+          client: 'UMKM Kayu Jepara (Studi Kasus)',
+          year: '2025',
+          desc: 'Tata letak katalog produk multi-halaman yang rapi dan elegan untuk mempermudah pelanggan memilih spesifikasi dimensi, finishing, dan kode pemesanan furniture.',
+          tools: ['CorelDRAW', 'Photoshop', 'Canva'],
+          deliverables: ['Layout 24 Halaman Siap Cetak', 'Versi PDF Interaktif WhatsApp', 'Retouching Foto Produk', 'Daftar Kode & Dimensi'],
+          mockupType: 'catalog',
+          imageUrl: '',
+          link: ''
+        },
+        {
+          id: 'proj-3',
+          title: 'Paket Feed Carousel & Reels Promosi',
+          category: 'Social Media & Video',
+          client: 'Kampanye Brand UMKM',
+          year: '2026',
+          desc: 'Perancangan konten Instagram terstruktur mulai dari slide carousel edukasi, poster promo musiman, hingga editing video pendek ritmis dengan subtitle dinamis.',
+          tools: ['Canva', 'Photoshop', 'CapCut'],
+          deliverables: ['12 Desain Feed / Carousel', 'Template Story Promo', '4 Video Reels Vertikal', 'Kalender Konten Mingguan'],
+          mockupType: 'social',
+          imageUrl: '',
+          link: ''
+        },
+        {
+          id: 'proj-4',
+          title: 'Poster Kampanye Promo & Product Manipulation',
+          category: 'Graphic Design',
+          client: 'Campaign Visual Concept',
+          year: '2025',
+          desc: 'Manipulasi foto produk berpadu pencahayaan dramatis, komposisi tipografi tebal, dan elemen 3D ringan untuk meningkatkan daya tarik iklan digital.',
+          tools: ['Photoshop', 'Adobe Illustrator'],
+          deliverables: ['Key Visual Utama (4:5 & 9:16)', 'Layering & Lighting Blend', 'Export Web & Cetak Resolusi Tinggi', 'Adaptasi Banner Marketplace'],
+          mockupType: 'poster',
+          imageUrl: '',
+          link: ''
+        },
+        {
+          id: 'proj-5',
+          title: 'Sistem Rekap Order, Stok & Keuangan Excel',
+          category: 'Virtual Admin',
+          client: 'Operasional Toko Online',
+          year: '2026',
+          desc: 'Workbook Excel terintegrasi untuk mencatat pesanan masuk, memantau sisa stok otomatis, menghitung omzet/laba bersih, serta menampilkan ringkasan grafik bulanan.',
+          tools: ['Microsoft Excel'],
+          deliverables: ['Rumus Otomatis (SUMIFS/IF/XLOOKUP)', 'Dashboard Ringkasan Penjualan', 'Tracker Stok Minimum', 'Panduan Input Tim Admin'],
+          mockupType: 'excel',
+          imageUrl: '',
+          link: ''
+        },
+        {
+          id: 'proj-6',
+          title: 'Company Profile, Pitch Deck & Template Invoice',
+          category: 'Virtual Admin',
+          client: 'Kebutuhan Bisnis & Jasa',
+          year: '2025',
+          desc: 'Penyusunan dokumen profil perusahaan siap presentasi, slide deck penawaran klien yang ringkas, serta template faktur/invoice Word yang rapi dan otomatis terformat.',
+          tools: ['Microsoft PowerPoint', 'Microsoft Word'],
+          deliverables: ['Slide Pitch Deck 16 Halaman', 'Dokumen Company Profile PDF', 'Template Invoice & Kwitansi', 'Surat Penawaran Resmi'],
+          mockupType: 'deck',
+          imageUrl: '',
+          link: ''
+        }
+      ];
+
+      const DEFAULT_COMMENTS = [
+        {
+          id: 'c-1',
+          name: 'Fais Amin Nuha',
+          message: 'Halo! Terima kasih sudah mampir ke portofolio saya. Kalau butuh bantuan desain brand atau pengelolaan data admin, silakan hubungi lewat WhatsApp atau tinggalkan pesan di sini.',
+          date: '19 Des 2026',
+          likes: 5,
+          liked: false,
+          owner: true,
+          avatar: ''
+        },
+        {
+          id: 'c-2',
+          name: 'Rizky Pratama',
+          message: 'Tampilan portofolionya clean banget, tema oranye gelapnya nyatu sama foto studionya. Sukses terus project freelancenya!',
+          date: '18 Des 2026',
+          likes: 3,
+          liked: false,
+          owner: false,
+          avatar: ''
+        }
+      ];
+
+      const DEFAULT_DATA = {
+        name: 'Fais Amin Nuha',
+        brand: 'amin.co.design',
+        roles: ['Freelancer', 'Graphic Designer', 'Virtual Admin'],
+        bioLines: [
+          '🎨 Graphic Designer | 📋 Virtual Admin',
+          'Membantu visual brand & manajemen data Anda jadi lebih rapi.',
+          '📩 Open for Freelance & Remote'
+        ],
+        about: 'Lulusan S1 Teknik Informatika UNISNU Jepara yang berfokus pada Graphic Design dan Virtual Administration. Menggabungkan pemahaman teknis dengan kreativitas visual untuk membantu bisnis membangun identitas merek (logo, katalog, konten media sosial) sekaligus memastikan operasional administrasi dan pengolahan data berjalan rapi, cepat, dan terstruktur.',
+        location: 'Jepara, Indonesia',
+        email: 'faisamin11@gmail.com',
+        ig: 'fzaminn',
+        tiktok: 'fzamin_',
+        wa: '082324107231',
+        education: [
+          { level: 'Pendidikan Dasar', school: 'MI 1 Matholibul Ulum Lebak' },
+          { level: 'Pendidikan Menengah Pertama', school: 'MTs Matholibul Ulum Lebak' },
+          { level: 'Pendidikan Menengah Kejuruan', school: 'SMK Roudhlotul Mubtadiin Balekambang' },
+          { level: 'S1 Teknik Informatika', school: 'UNISNU Jepara' }
+        ],
+        heroBgDarkness: 62,
+        portraitDataUrl: '',
+        heroBgDataUrl: '',
+        projects: DEFAULT_PROJECTS,
+        comments: DEFAULT_COMMENTS
+      };
+
+      const I18N = {
+        id: {
+          nav_home: 'Home',
+          nav_about: 'About',
+          nav_skills: 'Skills',
+          nav_projects: 'Projects',
+          nav_product: 'Product',
+          nav_contact: 'Contact',
+          hero_hello: 'halo, saya',
+          hero_iam: 'Seorang',
+          hero_available: 'available for work',
+          cta_projects: 'Lihat Proyek',
+          cta_contact: 'Kontak Saya',
+          about_eyebrow: 'PORTFOLIO / ABOUT',
+          about_title_1: 'Tentang',
+          about_title_2: 'Saya',
+          about_sub: 'Mengubah ide menjadi visual bersih & data yang terstruktur',
+          about_pill_1: 'Visual Brand Rapi',
+          about_pill_2: 'Data Terstruktur',
+          about_pill_3: 'Detail & Responsif',
+          edu_title_1: 'Perjalanan',
+          edu_title_2: 'Pendidikan',
+          skills_eyebrow: 'MY SKILLS',
+          skills_title_1: 'SKILL',
+          skills_title_2: 'STACK',
+          skills_sub: 'Perangkat desain grafis & administrasi virtual yang saya gunakan sehari-hari.',
+          work_eyebrow: 'WORK / SHOWCASE',
+          work_title_1: 'Project',
+          work_title_2: 'Pilihan Karya Saya',
+          work_sub: 'Kumpulan studi kasus desain merek, konten digital, dan sistem administrasi.',
+          btn_manage_proj: 'Kelola & Tambah Proyek',
+          srv_eyebrow: 'SERVICES / AMIN.CO.DESIGN',
+          srv_title_1: 'Layanan',
+          srv_title_2: 'Produk',
+          srv_sub: 'Pilih kebutuhan visual atau operasional Anda — fleksibel untuk UMKM, brand personal, maupun remote work.',
+          contact_eyebrow: 'SAY HELLO',
+          contact_title_1: 'Mari',
+          contact_title_2: 'Terhubung',
+          contact_sub: 'Terbuka untuk proyek freelance, kolaborasi kreatif, dan posisi remote admin.',
+          gb_title_1: 'Buka',
+          gb_title_2: 'percakapan.',
+          gb_sub: 'Tinggalkan pesan, kesan, atau salam kolaborasi (dilengkapi filter anti-spam otomatis).'
+        },
+        en: {
+          nav_home: 'Home',
+          nav_about: 'About',
+          nav_skills: 'Skills',
+          nav_projects: 'Projects',
+          nav_product: 'Services',
+          nav_contact: 'Contact',
+          hero_hello: 'hi, i am',
+          hero_iam: 'A',
+          hero_available: 'available for work',
+          cta_projects: 'View Projects',
+          cta_contact: 'Contact Me',
+          about_eyebrow: 'PORTFOLIO / ABOUT',
+          about_title_1: 'About',
+          about_title_2: 'Me',
+          about_sub: 'Transforming ideas into clean visuals & structured data',
+          about_pill_1: 'Clean Brand Visuals',
+          about_pill_2: 'Structured Data',
+          about_pill_3: 'Detail & Responsive',
+          edu_title_1: 'Education',
+          edu_title_2: 'Journey',
+          skills_eyebrow: 'MY SKILLS',
+          skills_title_1: 'SKILL',
+          skills_title_2: 'STACK',
+          skills_sub: 'Graphic design & virtual administration tools I work with daily.',
+          work_eyebrow: 'WORK / SHOWCASE',
+          work_title_1: 'Selected',
+          work_title_2: 'Works & Cases',
+          work_sub: 'Curated case studies across branding, digital content, and admin systems.',
+          btn_manage_proj: 'Manage & Add Projects',
+          srv_eyebrow: 'SERVICES / AMIN.CO.DESIGN',
+          srv_title_1: 'Service',
+          srv_title_2: 'Packages',
+          srv_sub: 'Flexible graphic design and virtual admin support for SMEs, brands, and remote teams.',
+          contact_eyebrow: 'SAY HELLO',
+          contact_title_1: "Let's",
+          contact_title_2: 'Connect',
+          contact_sub: 'Open for freelance projects, creative collaborations, and remote admin roles.',
+          gb_title_1: 'Start a',
+          gb_title_2: 'conversation.',
+          gb_sub: 'Leave a note, feedback, or collaboration greeting (protected by auto anti-spam filter).'
+        }
+      };
+
+      const DESIGN_SKILLS = [
+        { name: 'Adobe Photoshop', desc: 'Retouching & Manipulation', code: 'Ps', color: '#31a8ff' },
+        { name: 'CorelDRAW', desc: 'Vector & Print Layout', code: 'Cd', color: '#64c23d' },
+        { name: 'Adobe Illustrator', desc: 'Logo & Brand Identity', code: 'Ai', color: '#ff9a00' },
+        { name: 'Canva', desc: 'Social Media & Templates', code: 'Cv', color: '#24c6dc' },
+        { name: 'CapCut', desc: 'Reels & Short Video Edit', code: 'Cc', color: '#f97316' }
+      ];
+
+      const ADMIN_SKILLS = [
+        { name: 'Microsoft Word', desc: 'Document & Formatting', code: 'W', color: '#3b82f6' },
+        { name: 'Microsoft Excel', desc: 'Data, Formula & Report', code: 'X', color: '#22c55e' },
+        { name: 'Microsoft PowerPoint', desc: 'Pitch Deck & Slides', code: 'P', color: '#ff6b00' }
+      ];
+
+      // ---------- State Aplikasi ----------
+      let currentLang = 'id';
+      let currentCategory = 'Semua';
+      let pendingGuestAvatar = '';
+      let pendingProjImg = '';
+      let resetConfirmArmed = false;
+      let resetConfirmTimer = null;
+      let userData = cloneDefaultData();
+
+      function cloneDefaultData() {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+
+      function normalizeData(raw) {
+        const base = cloneDefaultData();
+        if (!raw || typeof raw !== 'object') return base;
+        return {
+          name: typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim() : base.name,
+          brand: typeof raw.brand === 'string' && raw.brand.trim() ? raw.brand.trim() : base.brand,
+          roles: Array.isArray(raw.roles) && raw.roles.length ? raw.roles.map(String) : base.roles,
+          bioLines: Array.isArray(raw.bioLines) && raw.bioLines.length ? raw.bioLines.map(String) : base.bioLines,
+          about: typeof raw.about === 'string' && raw.about.trim() ? raw.about.trim() : base.about,
+          location: typeof raw.location === 'string' && raw.location.trim() ? raw.location.trim() : base.location,
+          email: typeof raw.email === 'string' ? raw.email.trim() : base.email,
+          ig: typeof raw.ig === 'string' ? raw.ig.replace(/^@+/, '').trim() : base.ig,
+          tiktok: typeof raw.tiktok === 'string' ? raw.tiktok.replace(/^@+/, '').trim() : base.tiktok,
+          wa: typeof raw.wa === 'string' ? raw.wa.trim() : base.wa,
+          education: Array.isArray(raw.education) && raw.education.length === 4 ? raw.education : base.education,
+          heroBgDarkness: typeof raw.heroBgDarkness === 'number' ? Math.max(15, Math.min(90, raw.heroBgDarkness)) : base.heroBgDarkness,
+          portraitDataUrl: typeof raw.portraitDataUrl === 'string' ? raw.portraitDataUrl : '',
+          heroBgDataUrl: typeof raw.heroBgDataUrl === 'string' ? raw.heroBgDataUrl : '',
+          projects: Array.isArray(raw.projects) ? raw.projects : base.projects,
+          comments: Array.isArray(raw.comments) ? raw.comments : base.comments
+        };
+      }
+
+      function loadInitialData() {
+        // 1. Cek data permanen yang tertanam dari "Unduh HTML Permanen"
+        try {
+          const embeddedEl = document.getElementById('portfolio-embedded-data');
+          if (embeddedEl) {
+            const rawText = String(embeddedEl.textContent || '').trim();
+            if (rawText.length > 2) {
+              const parsed = JSON.parse(rawText);
+              if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
+                userData = normalizeData(parsed);
+              }
+            }
+          }
+        } catch (e) {
+          // Gunakan default jika JSON tertanam kosong/rusak
+        }
+
+        // 2. Overlay dengan localStorage versi terbaru, atau migrasi teks/proyek dari v4 tanpa membawa cache foto lama
+        const saved = safeGetStorage(STORAGE_KEY);
+        if (saved) {
+          try {
+            const parsedLocal = JSON.parse(saved);
+            userData = normalizeData(parsedLocal);
+          } catch (e) {
+            safeRemoveStorage(STORAGE_KEY);
+          }
+        } else {
+          const legacySaved = safeGetStorage(PREV_STORAGE_KEY);
+          if (legacySaved) {
+            try {
+              const parsedLegacy = JSON.parse(legacySaved);
+              if (parsedLegacy && typeof parsedLegacy === 'object') {
+                parsedLegacy.portraitDataUrl = '';
+                parsedLegacy.heroBgDataUrl = '';
+                userData = normalizeData(parsedLegacy);
+                safeSetStorage(STORAGE_KEY, JSON.stringify(userData));
+              }
+            } catch (e) {
+              safeRemoveStorage(PREV_STORAGE_KEY);
+            }
+          }
+        }
+      }
+
+      function persistData() {
+        return safeSetStorage(STORAGE_KEY, JSON.stringify(userData));
+      }
+
+      function formatWaDigits(rawWa) {
+        let digits = String(rawWa || '').replace(/\D+/g, '');
+        if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+        return digits || '6282324107231';
+      }
+
+      function formatWaPretty(rawWa) {
+        const digits = formatWaDigits(rawWa);
+        if (digits.startsWith('62') && digits.length >= 11) {
+          const local = digits.slice(2);
+          return '+62 ' + local.slice(0, 3) + '-' + local.slice(3, 7) + '-' + local.slice(7);
+        }
+        return rawWa || '+62 823-2410-7231';
+      }
+
+      // ---------- Render Profile & Links ----------
+      function updateHeroBgDarkness(pct) {
+        const val = Math.max(15, Math.min(90, Number(pct) || 62));
+        userData.heroBgDarkness = val;
+        const scrim = document.getElementById('hero-bg-scrim');
+        if (scrim) scrim.style.background = 'rgba(9, 6, 4, ' + (val / 100).toFixed(2) + ')';
+        const lbl = document.getElementById('inp-darkness-val');
+        if (lbl) lbl.textContent = val + '%';
+        const slider = document.getElementById('inp-darkness');
+        if (slider) slider.value = String(val);
+      }
+
+      function syncImages() {
+        const badgeImg = document.querySelector('#badge-portrait-container img');
+        const aboutImg = document.querySelector('#about-portrait-container img');
+        const heroImg = document.getElementById('hero-bg-img');
+        const allowRel = window.canLoadRelativeFiles && window.canLoadRelativeFiles();
+
+        // Portrait Lanyard & About
+        [
+          { el: badgeImg, isBadge: true },
+          { el: aboutImg, isBadge: false }
+        ].forEach(function (pair) {
+          const img = pair.el;
+          if (!img) return;
+          if (userData.portraitDataUrl) {
+            delete img.dataset.fallbackExhausted;
+            img.style.display = '';
+            if (img.nextElementSibling) img.nextElementSibling.classList.add('hidden');
+            if (img.getAttribute('src') !== userData.portraitDataUrl) {
+              img.src = userData.portraitDataUrl;
+            }
+          } else if (allowRel) {
+            if (img.dataset.initialSrc !== PRIMARY_PORTRAIT_FILE) {
+              delete img.dataset.fallbackIdx;
+              delete img.dataset.fallbackExhausted;
+              img.dataset.initialSrc = PRIMARY_PORTRAIT_FILE;
+              img.style.display = '';
+              img.src = PRIMARY_PORTRAIT_FILE;
+            }
+          } else {
+            img.style.display = 'none';
+            if (img.nextElementSibling) img.nextElementSibling.classList.remove('hidden');
+            if (pair.isBadge) {
+              const dot = document.getElementById('photo-hint-dot');
+              if (dot) dot.classList.remove('hidden');
+            }
+          }
+        });
+
+        // Hero Background
+        const resetBgBtn = document.getElementById('reset-bg-btn');
+        if (heroImg) {
+          if (userData.heroBgDataUrl) {
+            delete heroImg.dataset.fallbackExhausted;
+            heroImg.style.display = '';
+            const fb = document.getElementById('hero-bg-svg-fallback');
+            if (fb) fb.classList.add('hidden');
+            if (heroImg.getAttribute('src') !== userData.heroBgDataUrl) {
+              heroImg.src = userData.heroBgDataUrl;
+            }
+            const dot = document.getElementById('bg-hint-dot');
+            if (dot) dot.classList.add('hidden');
+            if (resetBgBtn) resetBgBtn.classList.remove('hidden');
+          } else if (allowRel) {
+            if (heroImg.dataset.initialSrc !== PRIMARY_HERO_BG_FILE) {
+              delete heroImg.dataset.fallbackIdx;
+              delete heroImg.dataset.fallbackExhausted;
+              heroImg.dataset.initialSrc = PRIMARY_HERO_BG_FILE;
+              heroImg.style.display = '';
+              heroImg.src = PRIMARY_HERO_BG_FILE;
+            }
+            if (resetBgBtn) resetBgBtn.classList.add('hidden');
+          } else {
+            heroImg.style.display = 'none';
+            const fb = document.getElementById('hero-bg-svg-fallback');
+            if (fb) fb.classList.remove('hidden');
+            const dot = document.getElementById('bg-hint-dot');
+            if (dot) dot.classList.remove('hidden');
+            if (resetBgBtn) resetBgBtn.classList.add('hidden');
+          }
+        }
+        updateHeroBgDarkness(userData.heroBgDarkness);
+      }
+
+      function renderProfile() {
+        const cleanIG = String(userData.ig || '').replace(/^@+/, '').trim();
+        const cleanTikTok = String(userData.tiktok || '').replace(/^@+/, '').trim();
+        const cleanWA = formatWaDigits(userData.wa);
+        const waPretty = formatWaPretty(userData.wa);
+
+        const parts = String(userData.name || 'Fais Amin Nuha').trim().split(/\s+/);
+        const rest = parts.length > 1 ? parts.pop() : '';
+        const first = parts.join(' ') || 'FAIS AMIN';
+
+        const elBrand = document.getElementById('nav-brand-name');
+        if (elBrand) elBrand.textContent = userData.brand;
+
+        const elFirst = document.getElementById('hero-name-first');
+        const elRest = document.getElementById('hero-name-rest');
+        if (elFirst) elFirst.textContent = first.toUpperCase();
+        if (elRest) elRest.textContent = rest.toUpperCase();
+
+        const bioWrap = document.getElementById('hero-bio-lines');
+        if (bioWrap) {
+          bioWrap.innerHTML = (userData.bioLines || [])
+            .map(function (line) { return '<p>' + escapeHtml(line) + '</p>'; })
+            .join('');
+        }
+
+        const elLoc = document.getElementById('hero-location');
+        if (elLoc) elLoc.textContent = userData.location;
+
+        const elAbout = document.getElementById('about-bio');
+        if (elAbout) elAbout.textContent = userData.about;
+
+        // Lanyard text
+        const bBrand = document.getElementById('badge-brand-top');
+        const bName = document.getElementById('badge-name');
+        const bRole = document.getElementById('badge-role');
+        const bP1 = document.getElementById('badge-pill-1');
+        const bP2 = document.getElementById('badge-pill-2');
+        const strapTxt = document.querySelector('#lanyard-strap-text textPath');
+        if (bBrand) bBrand.textContent = userData.brand;
+        if (bName) bName.textContent = userData.name.toUpperCase();
+        if (bRole) bRole.textContent = (userData.roles || ['Freelancer']).slice(1).join(' & ') || userData.roles[0];
+        if (bP1) bP1.textContent = userData.brand;
+        if (bP2) bP2.textContent = '@' + (cleanIG || 'fzaminn');
+        if (strapTxt) strapTxt.textContent = userData.brand.toUpperCase() + ' • ' + first.toUpperCase();
+
+        // Hero Social Links
+        const hMail = document.getElementById('hero-mail-link');
+        const hIg = document.getElementById('hero-ig-link');
+        const hTt = document.getElementById('hero-tiktok-link');
+        const hWa = document.getElementById('hero-wa-link');
+        if (hMail) hMail.href = 'mailto:' + userData.email;
+        if (hIg) hIg.href = 'https://instagram.com/' + encodeURIComponent(cleanIG);
+        if (hTt) hTt.href = 'https://www.tiktok.com/@' + encodeURIComponent(cleanTikTok);
+        if (hWa) hWa.href = 'https://wa.me/' + cleanWA;
+
+        // Service WhatsApp Links
+        const sDesign = document.getElementById('service-wa-design');
+        const sAdmin = document.getElementById('service-wa-admin');
+        if (sDesign) sDesign.href = 'https://wa.me/' + cleanWA + '?text=' + encodeURIComponent('Halo ' + userData.name + ', saya tertarik dengan Jasa Desain Grafis & Branding.');
+        if (sAdmin) sAdmin.href = 'https://wa.me/' + cleanWA + '?text=' + encodeURIComponent('Halo ' + userData.name + ', saya tertarik dengan Jasa Virtual Admin & Olah Data.');
+
+        // Footer
+        const fName = document.getElementById('footer-name');
+        const fBrand = document.getElementById('footer-brand');
+        if (fName) fName.textContent = userData.name;
+        if (fBrand) fBrand.textContent = userData.brand;
+
+        // Render Education
+        renderEducation();
+
+        // Render Contact Cards
+        renderContacts(cleanIG, cleanTikTok, cleanWA, waPretty);
+
+        // Sync Images
+        syncImages();
+      }
+
+      function renderEducation() {
+        const grid = document.getElementById('edu-grid');
+        if (!grid) return;
+        const list = userData.education || DEFAULT_DATA.education;
+        grid.innerHTML = list
+          .map(function (item, idx) {
+            const num = String(idx + 1).padStart(2, '0');
+            const isOffset = idx % 2 === 1 ? 'lg:mt-14' : '';
+            return (
+              '<div data-edu-card="' + idx + '" class="glass-card rounded-3xl p-6 sm:p-7 relative ' + isOffset + '">' +
+                '<div class="flex items-start justify-between gap-4 mb-4">' +
+                  '<span class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-500/35 font-mono text-xs font-semibold text-orange-300">' + num + '</span>' +
+                  '<span class="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">EDUCATION / PATH</span>' +
+                '</div>' +
+                '<h4 class="font-display font-bold text-lg sm:text-xl text-white leading-snug">' + escapeHtml(item.school) + '</h4>' +
+                '<p class="mt-2 text-xs sm:text-sm text-zinc-400">' + escapeHtml(item.level) + '</p>' +
+              '</div>'
+            );
+          })
+          .join('');
+        requestAnimationFrame(drawEduArrows);
+      }
+
+      function drawEduArrows() {
+        const svg = document.getElementById('edu-svg-layer');
+        const grid = document.getElementById('edu-grid');
+        if (!svg || !grid || window.innerWidth < 1024) return;
+        const parentRect = grid.getBoundingClientRect();
+        if (!parentRect.width || !parentRect.height) return;
+        const cards = [0, 1, 2, 3].map(function (i) {
+          return grid.querySelector('[data-edu-card="' + i + '"]');
+        });
+        if (cards.some(function (c) { return !c; })) return;
+        const r = cards.map(function (c) {
+          const b = c.getBoundingClientRect();
+          return {
+            l: b.left - parentRect.left,
+            r: b.right - parentRect.left,
+            t: b.top - parentRect.top,
+            b: b.bottom - parentRect.top,
+            cx: b.left - parentRect.left + b.width / 2,
+            cy: b.top - parentRect.top + b.height / 2
+          };
+        });
+        svg.setAttribute('viewBox', '0 0 ' + parentRect.width + ' ' + parentRect.height);
+        const p1 = 'M ' + (r[0].r + 6) + ' ' + r[0].cy + ' C ' + (r[0].r + 45) + ' ' + r[0].cy + ', ' + (r[1].l - 45) + ' ' + r[1].cy + ', ' + (r[1].l - 8) + ' ' + r[1].cy;
+        const p2 = 'M ' + (r[1].cx - 30) + ' ' + (r[1].b + 6) + ' C ' + (r[1].cx - 80) + ' ' + (r[1].b + 52) + ', ' + (r[2].cx + 80) + ' ' + (r[2].t - 52) + ', ' + (r[2].cx + 30) + ' ' + (r[2].t - 8);
+        const p3 = 'M ' + (r[2].r + 6) + ' ' + r[2].cy + ' C ' + (r[2].r + 45) + ' ' + r[2].cy + ', ' + (r[3].l - 45) + ' ' + r[3].cy + ', ' + (r[3].l - 8) + ' ' + r[3].cy;
+        svg.innerHTML =
+          '<defs><marker id="eduArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">' +
+          '<path d="M0,0 L8,4 L0,8 Z" fill="#ff7b1a" /></marker></defs>' +
+          '<path d="' + p1 + '" fill="none" stroke="rgba(255,107,0,0.5)" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#eduArrow)" />' +
+          '<path d="' + p2 + '" fill="none" stroke="rgba(255,146,43,0.4)" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#eduArrow)" />' +
+          '<path d="' + p3 + '" fill="none" stroke="rgba(255,107,0,0.5)" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#eduArrow)" />';
+      }
+
+      function renderContacts(cleanIG, cleanTikTok, cleanWA, waPretty) {
+        const container = document.getElementById('contact-cards');
+        if (!container) return;
+        const channels = [
+          {
+            label: 'Email',
+            value: userData.email,
+            href: 'mailto:' + userData.email,
+            icon: '<rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="m22 7-10 6L2 7"></path>'
+          },
+          {
+            label: 'Instagram',
+            value: '@' + cleanIG,
+            href: 'https://instagram.com/' + encodeURIComponent(cleanIG),
+            icon: '<rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle>'
+          },
+          {
+            label: 'TikTok',
+            value: '@' + cleanTikTok,
+            href: 'https://www.tiktok.com/@' + encodeURIComponent(cleanTikTok),
+            icon: '<path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>'
+          },
+          {
+            label: 'WhatsApp',
+            value: waPretty,
+            href: 'https://wa.me/' + cleanWA,
+            icon: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>'
+          }
+        ];
+
+        container.innerHTML = channels
+          .map(function (c, i) {
+            return (
+              '<div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 group">' +
+                '<div class="flex items-start justify-between gap-3">' +
+                  '<div class="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-500/35 flex items-center justify-center text-orange-300">' +
+                    '<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + c.icon + '</svg>' +
+                  '</div>' +
+                  '<button type="button" data-copy-idx="' + i + '" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-orange-500/20 border border-white/10 text-[10px] font-mono text-zinc-300 hover:text-orange-200 transition cursor-pointer">Salin</button>' +
+                '</div>' +
+                '<a href="' + sanitizeUrl(c.href) + '" target="_blank" rel="noopener noreferrer" class="block">' +
+                  '<p class="font-mono text-[11px] text-zinc-500 uppercase">' + escapeHtml(c.label) + '</p>' +
+                  '<p class="mt-0.5 text-sm font-semibold text-white group-hover:text-orange-300 transition break-all">' + escapeHtml(c.value) + '</p>' +
+                '</a>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        container.querySelectorAll('[data-copy-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const c = channels[Number(btn.getAttribute('data-copy-idx'))];
+            if (c) copyToClipboard(c.value, c.label);
+          });
+        });
+      }
+
+      // ---------- Render Skills & PCB Circuit ----------
+      function renderSkills() {
+        const left = document.getElementById('pcb-left-col');
+        const right = document.getElementById('pcb-right-col');
+        if (!left || !right) return;
+
+        function cardHtml(s, side, idx) {
+          return (
+            '<div data-pcb-node="' + side + '-' + idx + '" class="glass-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5">' +
+              '<div class="w-11 h-11 rounded-xl flex items-center justify-center font-display font-extrabold text-sm shrink-0 border" style="background: ' + s.color + '1c; border-color: ' + s.color + '66; color: ' + s.color + ';">' + escapeHtml(s.code) + '</div>' +
+              '<div class="min-w-0">' +
+                '<p class="font-semibold text-sm text-white truncate">' + escapeHtml(s.name) + '</p>' +
+                '<p class="text-[11px] text-zinc-400 truncate">' + escapeHtml(s.desc) + '</p>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        left.innerHTML = DESIGN_SKILLS.map(function (s, i) { return cardHtml(s, 'left', i); }).join('');
+        right.innerHTML = ADMIN_SKILLS.map(function (s, i) { return cardHtml(s, 'right', i); }).join('');
+        requestAnimationFrame(drawCircuitLines);
+      }
+
+      function drawCircuitLines() {
+        const container = document.getElementById('pcb-container');
+        const svg = document.getElementById('pcb-svg');
+        const hub = document.getElementById('pcb-hub-card');
+        if (!container || !svg || !hub || window.innerWidth < 1024) return;
+        const cRect = container.getBoundingClientRect();
+        const hRect = hub.getBoundingClientRect();
+        if (!cRect.width || !cRect.height || !hRect.width) return;
+
+        svg.setAttribute('viewBox', '0 0 ' + cRect.width + ' ' + cRect.height);
+        const hLeft = hRect.left - cRect.left;
+        const hRight = hRect.right - cRect.left;
+        const hMidY = hRect.top - cRect.top + hRect.height / 2;
+
+        let html = '';
+        DESIGN_SKILLS.forEach(function (_, i) {
+          const el = container.querySelector('[data-pcb-node="left-' + i + '"]');
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          const x1 = r.right - cRect.left;
+          const y1 = r.top - cRect.top + r.height / 2;
+          const x2 = hLeft;
+          const y2 = hMidY + (i - 2) * 18;
+          const midX = (x1 + x2) / 2;
+          const d = 'M ' + x1 + ' ' + y1 + ' C ' + midX + ' ' + y1 + ', ' + midX + ' ' + y2 + ', ' + x2 + ' ' + y2;
+          html += '<path d="' + d + '" fill="none" stroke="rgba(255,107,0,0.22)" stroke-width="1.6" />';
+          html += '<path d="' + d + '" fill="none" stroke="#ff8a3d" stroke-width="2" class="pcb-pulse" style="animation-delay:' + (i * 0.35).toFixed(2) + 's;" />';
+          html += '<circle cx="' + x1 + '" cy="' + y1 + '" r="3" fill="#ff7b1a" />';
+        });
+
+        ADMIN_SKILLS.forEach(function (_, i) {
+          const el = container.querySelector('[data-pcb-node="right-' + i + '"]');
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          const x1 = r.left - cRect.left;
+          const y1 = r.top - cRect.top + r.height / 2;
+          const x2 = hRight;
+          const y2 = hMidY + (i - 1) * 28;
+          const midX = (x1 + x2) / 2;
+          const d = 'M ' + x1 + ' ' + y1 + ' C ' + midX + ' ' + y1 + ', ' + midX + ' ' + y2 + ', ' + x2 + ' ' + y2;
+          html += '<path d="' + d + '" fill="none" stroke="rgba(255,146,43,0.22)" stroke-width="1.6" />';
+          html += '<path d="' + d + '" fill="none" stroke="#ffb366" stroke-width="2" class="pcb-pulse" style="animation-delay:' + (i * 0.45).toFixed(2) + 's;" />';
+          html += '<circle cx="' + x1 + '" cy="' + y1 + '" r="3" fill="#ffaa55" />';
+        });
+
+        svg.innerHTML = html;
+      }
+
+      // ---------- Project Mockups & Render ----------
+      function buildProjectVisual(proj) {
+        const safeImg = sanitizeUrl(proj.imageUrl || '');
+        if (safeImg) {
+          return '<img src="' + safeImg + '" alt="' + escapeHtml(proj.title) + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />';
+        }
+        const type = proj.mockupType || 'brand';
+        if (type === 'excel') {
+          return (
+            '<div class="w-full h-full bg-gradient-to-br from-[#190f08] to-[#0b0704] p-5 flex flex-col justify-between">' +
+              '<div class="flex items-center justify-between"><span class="font-mono text-[10px] text-orange-300">REKAP_STOK_2026.xlsx</span><span class="w-2 h-2 rounded-full bg-orange-400"></span></div>' +
+              '<div class="grid grid-cols-4 gap-1.5 text-[9px] font-mono">' +
+                '<div class="p-1.5 rounded bg-orange-500/25 text-orange-200">Bulan</div><div class="p-1.5 rounded bg-orange-500/25 text-orange-200">Order</div><div class="p-1.5 rounded bg-orange-500/25 text-orange-200">Stok</div><div class="p-1.5 rounded bg-orange-500/25 text-orange-200">Omzet</div>' +
+                '<div class="p-1.5 rounded bg-white/5 text-zinc-300">Okt</div><div class="p-1.5 rounded bg-white/5 text-zinc-200">128</div><div class="p-1.5 rounded bg-white/5 text-zinc-200">64</div><div class="p-1.5 rounded bg-white/5 text-orange-300">14.2M</div>' +
+                '<div class="p-1.5 rounded bg-white/5 text-zinc-300">Nov</div><div class="p-1.5 rounded bg-white/5 text-zinc-200">152</div><div class="p-1.5 rounded bg-white/5 text-zinc-200">49</div><div class="p-1.5 rounded bg-white/5 text-orange-300">17.8M</div>' +
+              '</div>' +
+              '<div class="flex items-end gap-2 h-12">' +
+                '<div class="flex-1 bg-orange-500/35 rounded-t h-[45%]"></div>' +
+                '<div class="flex-1 bg-orange-500/55 rounded-t h-[70%]"></div>' +
+                '<div class="flex-1 bg-orange-400/75 rounded-t h-[60%]"></div>' +
+                '<div class="flex-1 bg-gradient-to-t from-orange-600 to-amber-300 rounded-t h-[95%]"></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+        if (type === 'catalog') {
+          return (
+            '<div class="w-full h-full bg-gradient-to-br from-[#241307] to-[#0d0704] p-5 flex items-center justify-center gap-3">' +
+              '<div class="w-[46%] h-[86%] rounded-lg bg-[#120b07] border border-orange-500/30 p-3 flex flex-col justify-between shadow-lg -rotate-2">' +
+                '<div class="w-full h-14 rounded bg-gradient-to-br from-orange-500/40 to-amber-900/40"></div>' +
+                '<div class="space-y-1"><div class="h-1.5 w-3/4 rounded bg-orange-400/70"></div><div class="h-1 w-full rounded bg-white/15"></div></div>' +
+              '</div>' +
+              '<div class="w-[46%] h-[86%] rounded-lg bg-[#170e08] border border-amber-400/30 p-3 flex flex-col justify-between shadow-lg rotate-2">' +
+                '<div class="font-display font-bold text-xs text-orange-300">SERIES 04</div>' +
+                '<div class="grid grid-cols-2 gap-1"><div class="h-10 rounded bg-orange-500/20"></div><div class="h-10 rounded bg-white/10"></div></div>' +
+                '<div class="h-1.5 w-2/3 rounded bg-amber-300/60"></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+        if (type === 'social') {
+          return (
+            '<div class="w-full h-full bg-gradient-to-br from-[#231006] to-[#0d0804] p-5 flex items-center justify-center gap-2.5">' +
+              '<div class="w-20 h-28 rounded-xl bg-gradient-to-b from-orange-500/45 to-[#120b07] border border-orange-400/40 p-2 flex flex-col justify-end"><span class="text-[8px] font-mono text-white font-bold">SLIDE 01</span></div>' +
+              '<div class="w-24 h-32 rounded-xl bg-gradient-to-b from-amber-500/50 to-[#140b06] border border-orange-300/55 p-2.5 flex flex-col justify-between shadow-xl"><span class="text-[8px] font-mono text-orange-100">REELS</span><span class="text-[10px] font-display font-extrabold text-white leading-tight">VISUAL HOOK</span></div>' +
+              '<div class="w-20 h-28 rounded-xl bg-gradient-to-b from-orange-600/35 to-[#120b07] border border-orange-500/35 p-2 flex flex-col justify-end"><span class="text-[8px] font-mono text-orange-200 font-bold">SLIDE 03</span></div>' +
+            '</div>'
+          );
+        }
+        if (type === 'poster') {
+          return (
+            '<div class="w-full h-full bg-gradient-to-tr from-[#0d0704] via-[#2b1204] to-[#ff6b00]/40 p-5 flex flex-col justify-between relative overflow-hidden">' +
+              '<div class="absolute right-[-20px] top-[-10px] w-32 h-32 rounded-full border-4 border-orange-400/40"></div>' +
+              '<span class="font-mono text-[10px] text-orange-300 tracking-widest">CAMPAIGN VISUAL</span>' +
+              '<p class="font-display font-extrabold text-2xl leading-none text-white">BOLD<br/><span class="text-orange-400">PROMO</span></p>' +
+              '<span class="inline-block w-max px-2.5 py-0.5 rounded bg-orange-500 text-[#090604] font-mono text-[9px] font-bold">4:5 • 9:16 • HD</span>' +
+            '</div>'
+          );
+        }
+        if (type === 'deck') {
+          return (
+            '<div class="w-full h-full bg-gradient-to-br from-[#1d1108] to-[#0a0604] p-5 flex flex-col justify-center gap-2">' +
+              '<div class="rounded-xl bg-[#110a06] border border-orange-500/35 p-3.5 shadow-xl space-y-2">' +
+                '<div class="flex items-center justify-between"><span class="font-display font-bold text-xs text-white">Company Profile</span><span class="font-mono text-[9px] text-orange-400">16 SLIDES</span></div>' +
+                '<div class="h-2 w-2/3 rounded bg-orange-500/40"></div>' +
+                '<div class="grid grid-cols-3 gap-1.5 pt-1"><div class="h-8 rounded bg-white/5 border border-white/10"></div><div class="h-8 rounded bg-orange-500/15 border border-orange-500/30"></div><div class="h-8 rounded bg-white/5 border border-white/10"></div></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+        return (
+          '<div class="w-full h-full bg-gradient-to-br from-[#2b1304] via-[#150b06] to-[#0a0604] p-5 flex flex-col items-center justify-center text-center">' +
+            '<div class="w-16 h-16 rounded-2xl bg-orange-500/20 border border-orange-400/50 flex items-center justify-center shadow-[0_0_32px_rgba(255,107,0,0.4)] mb-3">' +
+              '<span class="font-display font-extrabold text-xl text-orange-300">AC</span>' +
+            '</div>' +
+            '<p class="font-display font-bold text-sm text-white tracking-wider">amin.co.design</p>' +
+            '<p class="font-mono text-[10px] text-orange-300/80 mt-0.5">BRAND SYSTEM 2026</p>' +
+          '</div>'
+        );
+      }
+
+      function renderProjects() {
+        const filtersEl = document.getElementById('project-filters');
+        const gridEl = document.getElementById('projects-grid');
+        if (!filtersEl || !gridEl) return;
+
+        const cats = ['Semua', 'Graphic Design', 'Social Media & Video', 'Virtual Admin'];
+        filtersEl.innerHTML = cats
+          .map(function (c) {
+            const active = c === currentCategory;
+            return (
+              '<button type="button" data-filter="' + escapeHtml(c) + '" class="px-4 py-2 rounded-xl text-xs font-medium border transition cursor-pointer ' +
+              (active
+                ? 'bg-orange-500 text-[#090604] border-orange-400 shadow-[0_6px_18px_-6px_rgba(255,107,0,0.7)]'
+                : 'bg-white/5 text-zinc-300 border-white/10 hover:border-orange-500/40 hover:text-orange-200') +
+              '">' + escapeHtml(c) + '</button>'
+            );
+          })
+          .join('');
+
+        filtersEl.querySelectorAll('[data-filter]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            currentCategory = b.getAttribute('data-filter');
+            renderProjects();
+          });
+        });
+
+        const list = (userData.projects || []).filter(function (p) {
+          return currentCategory === 'Semua' || p.category === currentCategory;
+        });
+
+        if (!list.length) {
+          gridEl.innerHTML = '<div class="col-span-full text-center py-16 text-sm text-zinc-500 glass-card rounded-3xl">Belum ada proyek di kategori ini. Klik <strong>Kelola &amp; Tambah Proyek</strong> untuk mengisinya.</div>';
+          return;
+        }
+
+        gridEl.innerHTML = list
+          .map(function (p) {
+            const toolsHtml = (p.tools || [])
+              .slice(0, 3)
+              .map(function (t) {
+                return '<span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 font-mono text-[10px] text-zinc-300">' + escapeHtml(t) + '</span>';
+              })
+              .join('');
+            return (
+              '<article class="glass-card rounded-[24px] overflow-hidden flex flex-col group">' +
+                '<div class="h-48 relative overflow-hidden border-b border-orange-500/15">' +
+                  buildProjectVisual(p) +
+                  '<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 border border-orange-500/35 font-mono text-[10px] text-orange-300 backdrop-blur-md">' + escapeHtml(p.category) + '</span>' +
+                '</div>' +
+                '<div class="p-5 flex-1 flex flex-col justify-between gap-4">' +
+                  '<div class="space-y-2">' +
+                    '<div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">' +
+                      '<span class="truncate pr-2">' + escapeHtml(p.client || 'Project') + '</span>' +
+                      '<span>' + escapeHtml(p.year || '2026') + '</span>' +
+                    '</div>' +
+                    '<h3 class="font-display font-bold text-base text-white group-hover:text-orange-300 transition leading-snug">' + escapeHtml(p.title) + '</h3>' +
+                    '<p class="text-xs text-zinc-400 line-clamp-2 leading-relaxed">' + escapeHtml(p.desc) + '</p>' +
+                  '</div>' +
+                  '<div class="space-y-3">' +
+                    '<div class="flex flex-wrap gap-1.5">' + toolsHtml + '</div>' +
+                    '<button type="button" data-open-proj="' + escapeHtml(p.id) + '" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-orange-500/20 border border-white/10 hover:border-orange-500/40 text-xs font-semibold text-zinc-100 hover:text-orange-200 transition cursor-pointer">Lihat Detail →</button>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          })
+          .join('');
+
+        gridEl.querySelectorAll('[data-open-proj]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openProjectModal(btn.getAttribute('data-open-proj'));
+          });
+        });
+      }
+
+      function openProjectModal(id) {
+        const proj = (userData.projects || []).find(function (p) { return p.id === id; });
+        if (!proj) return;
+        const modal = document.getElementById('project-modal');
+        const vis = document.getElementById('pm-visual');
+        const cat = document.getElementById('pm-category');
+        const meta = document.getElementById('pm-meta');
+        const title = document.getElementById('pm-title');
+        const desc = document.getElementById('pm-desc');
+        const tools = document.getElementById('pm-tools');
+        const deliv = document.getElementById('pm-deliverables');
+        const link = document.getElementById('pm-link');
+        if (!modal) return;
+
+        vis.innerHTML = buildProjectVisual(proj);
+        cat.textContent = proj.category || 'Project';
+        meta.textContent = (proj.client || '-') + ' • ' + (proj.year || '2026');
+        title.textContent = proj.title || '';
+        desc.textContent = proj.desc || '';
+        tools.innerHTML = (proj.tools || []).map(function (t) {
+          return '<span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-orange-200">' + escapeHtml(t) + '</span>';
+        }).join('');
+        deliv.innerHTML = (proj.deliverables || []).map(function (d) {
+          return '<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-orange-400 shrink-0"></span><span>' + escapeHtml(d) + '</span></li>';
+        }).join('');
+
+        const safeHref = sanitizeUrl(proj.link || '');
+        if (safeHref && !safeHref.startsWith('data:')) {
+          link.href = safeHref;
+          link.classList.remove('hidden');
+        } else {
+          link.classList.add('hidden');
+        }
+        modal.classList.remove('hidden');
+      }
+
+      // ---------- Guestbook Aman ----------
+      const BANNED_TERMS = ['judi', 'slot', 'gacor', 'porn', 'xxx', 'kasar', 'anjing', 'bangsat', 'kontol', 'tolol', 'goblok'];
+
+      function isSpamOrBad(text) {
+        const low = String(text || '').toLowerCase();
+        if (/(https?:\/\/|www\.|\.xyz\b|\.ru\b)/i.test(low)) return 'Mohon jangan menyertakan tautan promosi.';
+        for (let i = 0; i < BANNED_TERMS.length; i++) {
+          if (low.indexOf(BANNED_TERMS[i]) !== -1) return 'Pesan mengandung kata yang tidak diizinkan.';
+        }
+        if (/(.)\1{6,}/.test(low)) return 'Pesan terdeteksi sebagai karakter berulang/spam.';
+        return '';
+      }
+
+      function renderComments() {
+        const listEl = document.getElementById('gb-comments-list');
+        const badge = document.getElementById('gb-count-badge');
+        if (!listEl) return;
+        const comments = userData.comments || [];
+        if (badge) badge.textContent = comments.length + ' Pesan';
+
+        listEl.innerHTML = comments
+          .map(function (c) {
+            const safeAv = sanitizeUrl(c.avatar || '');
+            const initials = String(c.name || '?').trim().slice(0, 2).toUpperCase();
+            const avatarHtml = safeAv
+              ? '<img src="' + safeAv + '" alt="' + escapeHtml(c.name) + '" class="w-10 h-10 rounded-full object-cover border border-orange-500/40 shrink-0" />'
+              : '<div class="w-10 h-10 rounded-full bg-orange-500/18 border border-orange-500/40 flex items-center justify-center font-mono text-xs font-bold text-orange-300 shrink-0">' + escapeHtml(initials) + '</div>';
+            return (
+              '<div class="p-4 rounded-2xl bg-black/35 border border-white/10 hover:border-orange-500/25 transition">' +
+                '<div class="flex items-start justify-between gap-3">' +
+                  '<div class="flex items-start gap-3 min-w-0">' +
+                    avatarHtml +
+                    '<div class="min-w-0">' +
+                      '<div class="flex flex-wrap items-center gap-2">' +
+                        '<p class="text-sm font-semibold text-white truncate">' + escapeHtml(c.name) + '</p>' +
+                        (c.owner ? '<span class="px-2 py-0.5 rounded-full bg-orange-500/20 border border-orange-500/40 font-mono text-[9px] text-orange-300 uppercase">Owner</span>' : '') +
+                      '</div>' +
+                      '<p class="text-[10px] font-mono text-zinc-500 mt-0.5">' + escapeHtml(c.date || 'Baru saja') + '</p>' +
+                      '<p class="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed break-words">' + escapeHtml(c.message) + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="mt-3 pl-[52px] flex items-center gap-3">' +
+                  '<button type="button" data-like-id="' + escapeHtml(c.id) + '" class="px-2.5 py-1 rounded-lg text-[11px] font-mono flex items-center gap-1.5 border transition cursor-pointer ' +
+                  (c.liked ? 'bg-orange-500/20 border-orange-500/45 text-orange-200' : 'bg-white/5 border-white/10 text-zinc-400 hover:text-orange-200') + '">' +
+                    '<span>♥</span><span>' + Number(c.likes || 0) + '</span>' +
+                  '</button>' +
+                  (!c.owner ? '<button type="button" data-del-comment="' + escapeHtml(c.id) + '" class="text-[11px] font-mono text-zinc-500 hover:text-red-300 transition cursor-pointer">Hapus</button>' : '') +
+                '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        listEl.querySelectorAll('[data-like-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-like-id');
+            const target = (userData.comments || []).find(function (x) { return x.id === id; });
+            if (!target) return;
+            target.liked = !target.liked;
+            target.likes = Math.max(0, Number(target.likes || 0) + (target.liked ? 1 : -1));
+            persistData();
+            renderComments();
+          });
+        });
+
+        listEl.querySelectorAll('[data-del-comment]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-del-comment');
+            userData.comments = (userData.comments || []).filter(function (x) { return x.id !== id; });
+            persistData();
+            renderComments();
+            showToast('Komentar dihapus.', 'success');
+          });
+        });
+      }
+
+      // ---------- Drawer & Form Editor ----------
+      function openDrawer(tabName) {
+        const backdrop = document.getElementById('drawer-backdrop');
+        const drawer = document.getElementById('data-drawer');
+        if (!backdrop || !drawer) return;
+        fillProfileInputs();
+        renderDrawerProjects();
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(function () { drawer.classList.add('open'); });
+        switchDrawerTab(tabName || 'profile');
+      }
+
+      function closeDrawer() {
+        const backdrop = document.getElementById('drawer-backdrop');
+        const drawer = document.getElementById('data-drawer');
+        if (!drawer || !backdrop) return;
+        drawer.classList.remove('open');
+        setTimeout(function () { backdrop.classList.add('hidden'); }, 280);
+      }
+
+      function switchDrawerTab(name) {
+        ['profile', 'projects', 'export'].forEach(function (t) {
+          const btn = document.getElementById('tab-btn-' + t);
+          const panel = document.getElementById('tab-panel-' + t);
+          if (btn) {
+            btn.className = t === name
+              ? 'py-2 rounded-xl text-xs font-semibold bg-orange-500/20 text-orange-200 border border-orange-500/40 cursor-pointer transition'
+              : 'py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white border border-transparent cursor-pointer transition';
+          }
+          if (panel) panel.classList.toggle('hidden', t !== name);
+        });
+      }
+
+      function fillProfileInputs() {
+        const map = {
+          'inp-name': userData.name,
+          'inp-brand': userData.brand,
+          'inp-roles': (userData.roles || []).join(', '),
+          'inp-bio': (userData.bioLines || []).join('\n'),
+          'inp-about': userData.about,
+          'inp-location': userData.location,
+          'inp-email': userData.email,
+          'inp-wa': userData.wa,
+          'inp-ig': userData.ig,
+          'inp-tiktok': userData.tiktok,
+          'inp-darkness': String(userData.heroBgDarkness || 62)
+        };
+        Object.keys(map).forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.value = map[id];
+        });
+        const dLbl = document.getElementById('inp-darkness-val');
+        if (dLbl) dLbl.textContent = (userData.heroBgDarkness || 62) + '%';
+        [0, 1, 2, 3].forEach(function (i) {
+          const el = document.getElementById('inp-edu-' + (i + 1));
+          if (el && userData.education && userData.education[i]) {
+            el.value = userData.education[i].school || '';
+          }
+        });
+      }
+
+      function renderDrawerProjects() {
+        const wrap = document.getElementById('drawer-projects-list');
+        if (!wrap) return;
+        const list = userData.projects || [];
+        wrap.innerHTML = list
+          .map(function (p) {
+            return (
+              '<div class="p-3 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between gap-3">' +
+                '<div class="min-w-0">' +
+                  '<p class="text-xs font-semibold text-white truncate">' + escapeHtml(p.title) + '</p>' +
+                  '<p class="text-[10px] font-mono text-zinc-500">' + escapeHtml(p.category) + ' • ' + escapeHtml(p.year) + '</p>' +
+                '</div>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                  '<button type="button" data-edit-proj="' + escapeHtml(p.id) + '" class="px-2.5 py-1 rounded-lg bg-orange-500/15 text-[10px] text-orange-200 cursor-pointer">Edit</button>' +
+                  '<button type="button" data-del-proj="' + escapeHtml(p.id) + '" class="px-2.5 py-1 rounded-lg bg-red-500/15 text-[10px] text-red-200 cursor-pointer">Hapus</button>' +
+                '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        wrap.querySelectorAll('[data-edit-proj]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const p = (userData.projects || []).find(function (x) { return x.id === btn.getAttribute('data-edit-proj'); });
+            if (!p) return;
+            document.getElementById('proj-form-heading').textContent = 'Edit Proyek';
+            document.getElementById('btn-proj-cancel').classList.remove('hidden');
+            document.getElementById('proj-edit-id').value = p.id;
+            document.getElementById('proj-title').value = p.title || '';
+            document.getElementById('proj-category').value = p.category || 'Graphic Design';
+            document.getElementById('proj-year').value = p.year || '2026';
+            document.getElementById('proj-client').value = p.client || '';
+            document.getElementById('proj-desc').value = p.desc || '';
+            document.getElementById('proj-tools').value = (p.tools || []).join(', ');
+            document.getElementById('proj-deliverables').value = (p.deliverables || []).join(', ');
+            document.getElementById('proj-link').value = p.link || '';
+            document.getElementById('proj-img-url').value = p.imageUrl && !p.imageUrl.startsWith('data:') ? p.imageUrl : '';
+            pendingProjImg = p.imageUrl || '';
+            updateProjPreview(pendingProjImg);
+          });
+        });
+
+        wrap.querySelectorAll('[data-del-proj]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-del-proj');
+            userData.projects = (userData.projects || []).filter(function (x) { return x.id !== id; });
+            persistData();
+            renderProjects();
+            renderDrawerProjects();
+            showToast('Proyek dihapus.', 'success');
+          });
+        });
+      }
+
+      function updateProjPreview(src) {
+        const box = document.getElementById('proj-img-preview');
+        if (!box) return;
+        const safe = sanitizeUrl(src);
+        if (safe) {
+          box.innerHTML = '<img src="' + safe + '" alt="Preview Karya" class="w-full h-full object-cover" />';
+          box.classList.remove('hidden');
+        } else {
+          box.innerHTML = '';
+          box.classList.add('hidden');
+        }
+      }
+
+      function resetProjForm() {
+        document.getElementById('proj-form-heading').textContent = 'Tambah Proyek Baru';
+        document.getElementById('btn-proj-cancel').classList.add('hidden');
+        ['proj-edit-id', 'proj-title', 'proj-year', 'proj-client', 'proj-desc', 'proj-tools', 'proj-deliverables', 'proj-link', 'proj-img-url'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        pendingProjImg = '';
+        updateProjPreview('');
+      }
+
+      // ---------- Ekspor HTML Permanen yang Aman (Bebas Bug Regex / </script>) ----------
+      function exportPermanentHtml() {
+        try {
+          const clone = document.documentElement.cloneNode(true);
+
+          // Pastikan drawer/modal/toast tertutup pada file hasil unduhan
+          const dBackdrop = clone.querySelector('#drawer-backdrop');
+          if (dBackdrop) dBackdrop.classList.add('hidden');
+          const dPanel = clone.querySelector('#data-drawer');
+          if (dPanel) dPanel.classList.remove('open');
+          const pModal = clone.querySelector('#project-modal');
+          if (pModal) pModal.classList.add('hidden');
+          const toast = clone.querySelector('#toast-container');
+          if (toast) toast.innerHTML = '';
+
+          // Tanamkan JSON aman (escape "<" agar tidak menutup tag <script>)
+          const embedded = clone.querySelector('#portfolio-embedded-data');
+          if (embedded) {
+            embedded.textContent = JSON.stringify(userData).replace(/</g, '\\u003c');
+          }
+
+          const finalHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+          const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast('File index.html permanen berhasil diunduh!', 'success');
+        } catch (err) {
+          showToast('Gagal mengekspor HTML: ' + (err.message || 'error'), 'error');
+        }
+      }
+
+      // ---------- Fisika Lanyard Interaktif ----------
+      function initLanyardPhysics() {
+        const stage = document.getElementById('lanyard-stage');
+        const wrap = document.getElementById('lanyard-card-wrap');
+        const card = document.getElementById('lanyard-card');
+        const glare = document.getElementById('lanyard-glare');
+        const strapPath = document.getElementById('lanyard-strap-path');
+        const strapShadow = document.getElementById('lanyard-strap-shadow');
+        const strapLineL = document.getElementById('lanyard-strap-line-l');
+        const strapLineR = document.getElementById('lanyard-strap-line-r');
+        if (!stage || !wrap || !card) return;
+
+        let angle = 0;
+        let angleVel = 0;
+        let posX = 0;
+        let posY = 0;
+        let velX = 0;
+        let velY = 0;
+        let dragging = false;
+        let startX = 0;
+        let startY = 0;
+        let basePosX = 0;
+        let basePosY = 0;
+        let lastTime = performance.now();
+
+        function updateStrap() {
+          const tipX = 170 + posX * 0.48;
+          const tipY = 112 + posY * 0.42;
+          const ctrlX = 158 + posX * 0.28;
+          const ctrlY = 52 + posY * 0.16;
+          if (strapPath) strapPath.setAttribute('d', 'M 148 -20 Q ' + ctrlX + ' ' + ctrlY + ' ' + tipX + ' ' + tipY);
+          if (strapShadow) strapShadow.setAttribute('d', 'M 148 -20 Q ' + ctrlX + ' ' + ctrlY + ' ' + (tipX + 2) + ' ' + (tipY + 2));
+          if (strapLineL) strapLineL.setAttribute('d', 'M 139 -20 Q ' + (ctrlX - 9) + ' ' + ctrlY + ' ' + (tipX - 8) + ' ' + tipY);
+          if (strapLineR) strapLineR.setAttribute('d', 'M 157 -20 Q ' + (ctrlX + 9) + ' ' + ctrlY + ' ' + (tipX + 8) + ' ' + tipY);
+        }
+
+        function tick(now) {
+          const dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.04);
+          lastTime = now;
+
+          if (!dragging) {
+            const kPos = 55;
+            const dPos = 6.2;
+            const ax = -kPos * posX - dPos * velX;
+            const ay = -kPos * posY - dPos * velY;
+            velX += ax * dt;
+            velY += ay * dt;
+            posX += velX * dt;
+            posY += velY * dt;
+
+            const targetAngle = Math.max(-22, Math.min(22, -posX * 0.22 - velX * 0.02));
+            const kA = 62;
+            const dA = 5.4;
+            const aAcc = kA * (targetAngle - angle) - dA * angleVel;
+            angleVel += aAcc * dt;
+            angle += angleVel * dt;
+          }
+
+          if (Number.isNaN(posX) || Number.isNaN(posY) || Number.isNaN(angle)) {
+            posX = 0; posY = 0; velX = 0; velY = 0; angle = 0; angleVel = 0;
+          }
+
+          const tiltY = Math.max(-16, Math.min(16, posX * 0.22));
+          const tiltX = Math.max(-12, Math.min(12, -posY * 0.16));
+          wrap.style.transform = 'translate3d(' + posX.toFixed(2) + 'px, ' + posY.toFixed(2) + 'px, 0) rotate(' + angle.toFixed(2) + 'deg)';
+          card.style.transform = 'perspective(900px) rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg)';
+          if (glare) {
+            const gx = 50 + tiltY * 2.2;
+            const gy = 32 - tiltX * 2.2;
+            glare.style.background = 'radial-gradient(circle at ' + gx.toFixed(1) + '% ' + gy.toFixed(1) + '%, rgba(255,255,255,0.28), transparent 56%)';
+          }
+          updateStrap();
+          requestAnimationFrame(tick);
+        }
+
+        function onDown(clientX, clientY) {
+          dragging = true;
+          startX = clientX;
+          startY = clientY;
+          basePosX = posX;
+          basePosY = posY;
+        }
+        function onMove(clientX, clientY) {
+          if (!dragging) return;
+          const dx = clientX - startX;
+          const dy = clientY - startY;
+          posX = Math.max(-95, Math.min(95, basePosX + dx));
+          posY = Math.max(-35, Math.min(78, basePosY + dy));
+          angle = Math.max(-24, Math.min(24, -posX * 0.26));
+        }
+        function onUp() {
+          if (!dragging) return;
+          dragging = false;
+          velX = -posX * 2.2;
+          velY = -posY * 1.4;
+          angleVel = -angle * 1.8;
+        }
+
+        wrap.addEventListener('pointerdown', function (e) {
+          if (e.button !== undefined && e.button !== 0) return;
+          e.preventDefault();
+          onDown(e.clientX, e.clientY);
+          try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        window.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          onMove(e.clientX, e.clientY);
+        });
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+
+        // Fallback sentuh & mouse untuk browser/iframe lama
+        wrap.addEventListener('touchstart', function (e) {
+          if (!e.touches || !e.touches[0]) return;
+          e.preventDefault();
+          onDown(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: false });
+        window.addEventListener('touchmove', function (e) {
+          if (!dragging || !e.touches || !e.touches[0]) return;
+          e.preventDefault();
+          onMove(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: false });
+        window.addEventListener('touchend', onUp);
+
+        // Drag & Drop file foto langsung ke kartu lanyard
+        wrap.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          card.classList.add('drag-over');
+        });
+        wrap.addEventListener('dragleave', function () {
+          card.classList.remove('drag-over');
+        });
+        wrap.addEventListener('drop', function (e) {
+          e.preventDefault();
+          card.classList.remove('drag-over');
+          const files = e.dataTransfer && e.dataTransfer.files;
+          if (!files || !files.length) return;
+          compressImageFile(files[0], 900, 0.85, function (dataUrl) {
+            userData.portraitDataUrl = dataUrl;
+            persistData();
+            syncImages();
+            showToast('Foto berhasil dipasang pada kartu lanyard & Tentang Saya!', 'success');
+          });
+        });
+
+        // Tombol Ayunkan
+        const swingBtn = document.getElementById('btn-swing-card');
+        if (swingBtn) {
+          swingBtn.addEventListener('click', function () {
+            posX = (Math.random() > 0.5 ? 1 : -1) * 48;
+            velX = -posX * 3.1;
+            angleVel = (Math.random() > 0.5 ? 1 : -1) * 85;
+          });
+        }
+
+        // Ayunan halus awal
+        setTimeout(function () {
+          posX = 24;
+          velX = -70;
+          angleVel = 22;
+        }, 400);
+
+        requestAnimationFrame(tick);
+      }
+
+      // ---------- Parallax About HUD ----------
+      function initAboutParallax() {
+        const stage = document.getElementById('about-parallax-stage');
+        if (!stage) return;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+
+        const layers = stage.querySelectorAll('[data-parallax]');
+        stage.addEventListener('mousemove', function (e) {
+          const r = stage.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          layers.forEach(function (el) {
+            const strength = Number(el.getAttribute('data-parallax') || 10);
+            el.style.transform = 'translate3d(' + (nx * strength).toFixed(1) + 'px, ' + (ny * strength).toFixed(1) + 'px, 0)';
+          });
+        });
+        stage.addEventListener('mouseleave', function () {
+          layers.forEach(function (el) { el.style.transform = ''; });
+        });
+      }
+
+      // ---------- Typing / Role Rotator ----------
+      function initRoleRotator() {
+        const el = document.getElementById('hero-role-text');
+        if (!el) return;
+        let roleIdx = 0;
+        let charIdx = 0;
+        let deleting = false;
+
+        function loop() {
+          const roles = Array.isArray(userData.roles) && userData.roles.length ? userData.roles : ['Freelancer'];
+          const word = String(roles[roleIdx % roles.length]);
+          if (!deleting) {
+            charIdx++;
+            el.textContent = word.slice(0, charIdx);
+            if (charIdx >= word.length) {
+              deleting = true;
+              setTimeout(loop, 1800);
+              return;
+            }
+            setTimeout(loop, 85);
+          } else {
+            charIdx--;
+            el.textContent = word.slice(0, charIdx);
+            if (charIdx <= 0) {
+              deleting = false;
+              roleIdx++;
+              setTimeout(loop, 350);
+              return;
+            }
+            setTimeout(loop, 48);
+          }
+        }
+        loop();
+      }
+
+      // ---------- Bahasa ID / ENG ----------
+      function applyLanguage() {
+        const dict = I18N[currentLang] || I18N.id;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        const lbl = document.getElementById('lang-label');
+        if (lbl) lbl.textContent = currentLang.toUpperCase();
+        document.documentElement.lang = currentLang === 'en' ? 'en' : 'id';
+      }
+
+      // ---------- Scrollspy Navbar ----------
+      function initScrollSpy() {
+        const navLinks = document.querySelectorAll('[data-nav]');
+        const sections = ['home', 'about', 'skills', 'projects', 'product', 'contact']
+          .map(function (id) { return document.getElementById(id); })
+          .filter(Boolean);
+
+        function onScroll() {
+          const scrollPos = window.scrollY + 140;
+          let activeId = 'home';
+          sections.forEach(function (sec) {
+            if (sec.offsetTop <= scrollPos) activeId = sec.id;
+          });
+          navLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('data-nav') === activeId);
+          });
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      // ---------- Bind Semua Event ----------
+      function bindEvents() {
+        // Language Toggle
+        const langBtn = document.getElementById('lang-toggle-btn');
+        if (langBtn) {
+          langBtn.addEventListener('click', function () {
+            currentLang = currentLang === 'id' ? 'en' : 'id';
+            applyLanguage();
+          });
+        }
+
+        // Mobile Menu
+        const mBtn = document.getElementById('mobile-menu-btn');
+        const mMenu = document.getElementById('mobile-menu');
+        if (mBtn && mMenu) {
+          mBtn.addEventListener('click', function () { mMenu.classList.toggle('hidden'); });
+          mMenu.querySelectorAll('[data-mobile-nav]').forEach(function (a) {
+            a.addEventListener('click', function () { mMenu.classList.add('hidden'); });
+          });
+        }
+
+        // Quick Photo / Hero BG Buttons
+        const qpBtn = document.getElementById('btn-quick-photo');
+        const qpInp = document.getElementById('quick-portrait-input');
+        if (qpBtn && qpInp) {
+          qpBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            qpInp.value = '';
+            qpInp.click();
+          });
+          qpInp.addEventListener('change', function () {
+            if (!qpInp.files || !qpInp.files[0]) return;
+            compressImageFile(qpInp.files[0], 900, 0.85, function (url) {
+              userData.portraitDataUrl = url;
+              persistData();
+              syncImages();
+              showToast('Foto Lanyard & Tentang Saya terpasang!', 'success');
+            });
+          });
+        }
+
+        const qbBtn = document.getElementById('btn-quick-bg');
+        const qbInp = document.getElementById('quick-herobg-input');
+        if (qbBtn && qbInp) {
+          qbBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            qbInp.value = '';
+            qbInp.click();
+          });
+          qbInp.addEventListener('change', function () {
+            if (!qbInp.files || !qbInp.files[0]) return;
+            compressImageFile(qbInp.files[0], 1600, 0.82, function (url) {
+              userData.heroBgDataUrl = url;
+              persistData();
+              syncImages();
+              showToast('Background halaman pertama terpasang!', 'success');
+            });
+          });
+        }
+
+        const resetBgQuick = document.getElementById('reset-bg-btn');
+        if (resetBgQuick) {
+          resetBgQuick.addEventListener('click', function () {
+            userData.heroBgDataUrl = '';
+            persistData();
+            syncImages();
+            showToast('Background halaman pertama direset.', 'success');
+          });
+        }
+
+        // Open / Close Drawer
+        const fab = document.getElementById('fab-edit-btn');
+        const mProjBtn = document.getElementById('btn-manage-projects');
+        const dClose = document.getElementById('drawer-close-btn');
+        const dBackdrop = document.getElementById('drawer-backdrop');
+        if (fab) fab.addEventListener('click', function () { openDrawer('profile'); });
+        if (mProjBtn) mProjBtn.addEventListener('click', function () { openDrawer('projects'); });
+        if (dClose) dClose.addEventListener('click', closeDrawer);
+        if (dBackdrop) dBackdrop.addEventListener('click', closeDrawer);
+
+        ['profile', 'projects', 'export'].forEach(function (t) {
+          const b = document.getElementById('tab-btn-' + t);
+          if (b) b.addEventListener('click', function () { switchDrawerTab(t); });
+        });
+
+        // Drawer Portrait & Hero BG Uploads + Darkness Slider
+        const dpInp = document.getElementById('inp-portrait-file');
+        if (dpInp) {
+          dpInp.addEventListener('change', function () {
+            if (!dpInp.files || !dpInp.files[0]) return;
+            compressImageFile(dpInp.files[0], 900, 0.85, function (url) {
+              userData.portraitDataUrl = url;
+              persistData();
+              syncImages();
+              showToast('Foto profil diperbarui!', 'success');
+            });
+            dpInp.value = '';
+          });
+        }
+
+        const dhInp = document.getElementById('inp-herobg-file');
+        if (dhInp) {
+          dhInp.addEventListener('change', function () {
+            if (!dhInp.files || !dhInp.files[0]) return;
+            compressImageFile(dhInp.files[0], 1600, 0.82, function (url) {
+              userData.heroBgDataUrl = url;
+              persistData();
+              syncImages();
+              showToast('Background halaman pertama diperbarui!', 'success');
+            });
+            dhInp.value = '';
+          });
+        }
+
+        const rPort = document.getElementById('btn-reset-portrait');
+        if (rPort) rPort.addEventListener('click', function () {
+          userData.portraitDataUrl = '';
+          persistData();
+          syncImages();
+          showToast('Foto profil dikembalikan ke bawaan.', 'success');
+        });
+
+        const rBg = document.getElementById('btn-reset-herobg');
+        if (rBg) rBg.addEventListener('click', function () {
+          userData.heroBgDataUrl = '';
+          persistData();
+          syncImages();
+          showToast('Background hero dikembalikan ke bawaan.', 'success');
+        });
+
+        const slider = document.getElementById('inp-darkness');
+        if (slider) {
+          slider.addEventListener('input', function () {
+            updateHeroBgDarkness(Number(slider.value));
+            persistData();
+          });
+        }
+
+        // Save Profile Form
+        const saveProfBtn = document.getElementById('btn-save-profile');
+        if (saveProfBtn) {
+          saveProfBtn.addEventListener('click', function () {
+            userData.name = document.getElementById('inp-name').value.trim() || DEFAULT_DATA.name;
+            userData.brand = document.getElementById('inp-brand').value.trim() || DEFAULT_DATA.brand;
+            const roleArr = document.getElementById('inp-roles').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+            userData.roles = roleArr.length ? roleArr : DEFAULT_DATA.roles;
+            const bioArr = document.getElementById('inp-bio').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+            userData.bioLines = bioArr.length ? bioArr : DEFAULT_DATA.bioLines;
+            userData.about = document.getElementById('inp-about').value.trim() || DEFAULT_DATA.about;
+            userData.location = document.getElementById('inp-location').value.trim() || DEFAULT_DATA.location;
+            userData.email = document.getElementById('inp-email').value.trim() || DEFAULT_DATA.email;
+            userData.wa = document.getElementById('inp-wa').value.trim() || DEFAULT_DATA.wa;
+            userData.ig = document.getElementById('inp-ig').value.replace(/^@+/, '').trim() || DEFAULT_DATA.ig;
+            userData.tiktok = document.getElementById('inp-tiktok').value.replace(/^@+/, '').trim() || DEFAULT_DATA.tiktok;
+            [0, 1, 2, 3].forEach(function (i) {
+              const el = document.getElementById('inp-edu-' + (i + 1));
+              if (el && el.value.trim()) userData.education[i].school = el.value.trim();
+            });
+            persistData();
+            renderProfile();
+            showToast('Perubahan profil berhasil disimpan!', 'success');
+          });
+        }
+
+        // Kelola Proyek Form
+        const projFile = document.getElementById('proj-img-file');
+        const projUrl = document.getElementById('proj-img-url');
+        if (projFile) {
+          projFile.addEventListener('change', function () {
+            if (!projFile.files || !projFile.files[0]) return;
+            compressImageFile(projFile.files[0], 900, 0.82, function (url) {
+              pendingProjImg = url;
+              if (projUrl) projUrl.value = '';
+              updateProjPreview(url);
+            });
+            projFile.value = '';
+          });
+        }
+        if (projUrl) {
+          projUrl.addEventListener('input', function () {
+            pendingProjImg = projUrl.value.trim();
+            updateProjPreview(pendingProjImg);
+          });
+        }
+
+        const btnProjCancel = document.getElementById('btn-proj-cancel');
+        if (btnProjCancel) btnProjCancel.addEventListener('click', resetProjForm);
+
+        const btnProjSave = document.getElementById('btn-proj-save');
+        if (btnProjSave) {
+          btnProjSave.addEventListener('click', function () {
+            const title = document.getElementById('proj-title').value.trim();
+            if (!title) {
+              showToast('Judul proyek wajib diisi.', 'error');
+              return;
+            }
+            const editId = document.getElementById('proj-edit-id').value;
+            const category = document.getElementById('proj-category').value;
+            const obj = {
+              id: editId || 'proj-' + Date.now(),
+              title: title,
+              category: category,
+              year: document.getElementById('proj-year').value.trim() || '2026',
+              client: document.getElementById('proj-client').value.trim() || 'Client Project',
+              desc: document.getElementById('proj-desc').value.trim() || 'Proyek kreatif pilihan.',
+              tools: document.getElementById('proj-tools').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+              deliverables: document.getElementById('proj-deliverables').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+              link: document.getElementById('proj-link').value.trim(),
+              imageUrl: pendingProjImg,
+              mockupType: category === 'Virtual Admin' ? 'excel' : category === 'Social Media & Video' ? 'social' : 'brand'
+            };
+            if (editId) {
+              userData.projects = (userData.projects || []).map(function (p) { return p.id === editId ? obj : p; });
+              showToast('Proyek diperbarui!', 'success');
+            } else {
+              userData.projects = [obj].concat(userData.projects || []);
+              showToast('Proyek baru ditambahkan!', 'success');
+            }
+            persistData();
+            resetProjForm();
+            renderProjects();
+            renderDrawerProjects();
+          });
+        }
+
+        const btnCopyJson = document.getElementById('btn-copy-proj-json');
+        if (btnCopyJson) {
+          btnCopyJson.addEventListener('click', function () {
+            copyToClipboard(JSON.stringify(userData.projects, null, 2), 'JSON Proyek');
+          });
+        }
+
+        // Export / Import / Reset
+        const btnExpHtml = document.getElementById('btn-export-html');
+        if (btnExpHtml) btnExpHtml.addEventListener('click', exportPermanentHtml);
+
+        const btnExpJson = document.getElementById('btn-export-json');
+        if (btnExpJson) {
+          btnExpJson.addEventListener('click', function () {
+            const blob = new Blob([JSON.stringify(userData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'data-portofolio-fais.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            showToast('Cadangan JSON berhasil diunduh.', 'success');
+          });
+        }
+
+        const inpImpJson = document.getElementById('inp-import-json');
+        if (inpImpJson) {
+          inpImpJson.addEventListener('change', function () {
+            const f = inpImpJson.files && inpImpJson.files[0];
+            if (!f) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              try {
+                const parsed = JSON.parse(ev.target.result);
+                userData = normalizeData(parsed);
+                persistData();
+                renderProfile();
+                renderProjects();
+                renderComments();
+                fillProfileInputs();
+                renderDrawerProjects();
+                showToast('Data JSON berhasil dipulihkan!', 'success');
+              } catch (err) {
+                showToast('File JSON tidak valid.', 'error');
+              }
+            };
+            reader.readAsText(f);
+            inpImpJson.value = '';
+          });
+        }
+
+        const btnResetAll = document.getElementById('btn-reset-all');
+        if (btnResetAll) {
+          btnResetAll.addEventListener('click', function () {
+            if (!resetConfirmArmed) {
+              resetConfirmArmed = true;
+              btnResetAll.textContent = 'Klik Sekali Lagi untuk Konfirmasi Reset';
+              clearTimeout(resetConfirmTimer);
+              resetConfirmTimer = setTimeout(function () {
+                resetConfirmArmed = false;
+                btnResetAll.textContent = 'Reset Semua Data Lokal';
+              }, 3500);
+              return;
+            }
+            resetConfirmArmed = false;
+            btnResetAll.textContent = 'Reset Semua Data Lokal';
+            safeRemoveStorage(STORAGE_KEY);
+            userData = cloneDefaultData();
+            renderProfile();
+            renderProjects();
+            renderComments();
+            fillProfileInputs();
+            renderDrawerProjects();
+            showToast('Seluruh data dikembalikan ke awal.', 'success');
+          });
+        }
+
+        // Modal Close
+        const pmClose = document.getElementById('pm-close');
+        const pModal = document.getElementById('project-modal');
+        if (pmClose && pModal) pmClose.addEventListener('click', function () { pModal.classList.add('hidden'); });
+        if (pModal) pModal.addEventListener('click', function (e) { if (e.target === pModal) pModal.classList.add('hidden'); });
+
+        // Guestbook Form
+        const gbForm = document.getElementById('guestbook-form');
+        const gbName = document.getElementById('gb-name');
+        const gbMsg = document.getElementById('gb-msg');
+        const gbNameC = document.getElementById('gb-name-count');
+        const gbMsgC = document.getElementById('gb-msg-count');
+        const gbAvInp = document.getElementById('gb-avatar-input');
+        const gbAvPrev = document.getElementById('gb-avatar-preview');
+        const gbAvClear = document.getElementById('gb-avatar-clear');
+
+        if (gbName && gbNameC) gbName.addEventListener('input', function () { gbNameC.textContent = gbName.value.length + '/40'; });
+        if (gbMsg && gbMsgC) gbMsg.addEventListener('input', function () { gbMsgC.textContent = gbMsg.value.length + '/280'; });
+
+        if (gbAvInp) {
+          gbAvInp.addEventListener('change', function () {
+            if (!gbAvInp.files || !gbAvInp.files[0]) return;
+            compressImageFile(gbAvInp.files[0], 160, 0.8, function (url) {
+              pendingGuestAvatar = url;
+              if (gbAvPrev) gbAvPrev.innerHTML = '<img src="' + url + '" alt="Avatar" class="w-full h-full object-cover" />';
+              if (gbAvClear) gbAvClear.classList.remove('hidden');
+            });
+            gbAvInp.value = '';
+          });
+        }
+        if (gbAvClear) {
+          gbAvClear.addEventListener('click', function () {
+            pendingGuestAvatar = '';
+            if (gbAvPrev) gbAvPrev.textContent = 'IMG';
+            gbAvClear.classList.add('hidden');
+          });
+        }
+
+        if (gbForm) {
+          gbForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const nameVal = gbName.value.trim();
+            const msgVal = gbMsg.value.trim();
+            if (!nameVal || !msgVal) {
+              showToast('Nama dan komentar wajib diisi.', 'error');
+              return;
+            }
+            const bad = isSpamOrBad(nameVal + ' ' + msgVal);
+            if (bad) {
+              showToast(bad, 'warn');
+              return;
+            }
+            const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+            userData.comments = [{
+              id: 'c-' + Date.now(),
+              name: nameVal,
+              message: msgVal,
+              date: today,
+              likes: 0,
+              liked: false,
+              owner: false,
+              avatar: pendingGuestAvatar
+            }].concat(userData.comments || []);
+            persistData();
+            renderComments();
+            gbForm.reset();
+            if (gbNameC) gbNameC.textContent = '0/40';
+            if (gbMsgC) gbMsgC.textContent = '0/280';
+            pendingGuestAvatar = '';
+            if (gbAvPrev) gbAvPrev.textContent = 'IMG';
+            if (gbAvClear) gbAvClear.classList.add('hidden');
+            showToast('Komentar berhasil dikirim!', 'success');
+          });
+        }
+
+        // Keyboard ESC
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeDrawer();
+            const pm = document.getElementById('project-modal');
+            if (pm) pm.classList.add('hidden');
+          }
+        });
+
+        // Resize redraw SVG Lines
+        window.addEventListener('resize', function () {
+          drawCircuitLines();
+          drawEduArrows();
+        });
+      }
+
+      // ---------- Bootstrap Aman ----------
+      function initApp() {
+        loadInitialData();
+        applyLanguage();
+        renderSkills();
+        renderProfile();
+        renderProjects();
+        renderComments();
+        bindEvents();
+        initLanyardPhysics();
+        initAboutParallax();
+        initRoleRotator();
+        initScrollSpy();
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            drawCircuitLines();
+            drawEduArrows();
+          }).catch(function () {});
+        }
+        setTimeout(function () {
+          drawCircuitLines();
+          drawEduArrows();
+        }, 250);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
